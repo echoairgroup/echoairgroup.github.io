@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1009">
+    <meta name="description" content="Pilot statistics, rank progression and flight history for Echo Air Group pilots.">
+    <title>Pilot Profile — Echo Air Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site-shell.css">
+    <link rel="stylesheet" href="pilot-profile.css">
+    <link rel="stylesheet" href="pilot-profile-expansion.css">
+    
+    
+    
+    
+    <link rel="icon" href="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913?v=20261102-1">
+</head>
+<body class="pilot-profile-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="siteHeader">
+    <div class="container nav">
+
+        <a class="brand" href="index.html" aria-label="Echo Air Group home">
+            <img
+                class="brand-logo"
+                src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                alt="Echo Air Group Logo"
+            >
+            <div class="brand-text">
+                ECHO AIR GROUP
+                <small>6L · ECV · CLOVER</small>
+            </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary navigation">
+            <a class="active" href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+        </nav>
+
+        <a class="register" href="join.html">REGISTER</a>
+
+        <button
+            class="menu"
+            id="menuButton"
+            onclick="toggleMenu()"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+        >☰</button>
+
+    </div>
+
+    <div id="mobileNav" class="mobileNav">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+            <a href="join.html">Register</a>
+        </div>
+    </div>
+</header>
+<main id="main-content">
+    <section class="profile-hero">
+        <div class="container">
+            <span class="profile-kicker">Echo Air Group · Pilot profile</span>
+            <h1 id="heroPilotName">Pilot profile</h1>
+            <p id="heroPilotText">Loading this pilot’s saved flight statistics and career history.</p>
+            <div class="profile-meta">
+                <span>Leaderboard <strong id="heroPosition">—</strong></span>
+                <span>Current rank <strong id="heroRank">—</strong></span>
+                <span>Flights <strong id="heroFlights">—</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="profile-main">
+        <div class="container">
+            <div id="profileLoading" class="profile-loading" role="status" aria-live="polite">
+                <strong>Loading pilot records…</strong>
+                <div>Retrieving saved statistics and flight history from Echo Air Group.</div>
+            </div>
+
+            <div id="profileError" class="profile-error" role="alert" hidden>
+                <strong>This pilot profile could not be loaded.</strong>
+                <p id="profileErrorText">Check the profile link and try again.</p>
+                <a href="ranking.html">Return to the Pilot Dashboard →</a>
+            </div>
+
+            <div id="profileContent" hidden>
+                <p class="profile-section-label">Career at a glance</p>
+                <div class="profile-stats">
+                    <article class="profile-stat"><span>Total stars</span><strong id="statStars">—</strong><small>Saved Echo flight score</small></article>
+                    <article class="profile-stat"><span>Completed flights</span><strong id="statFlights">—</strong><small>Flight records on the dashboard</small></article>
+                    <article class="profile-stat"><span>Flight hours</span><strong id="statHours">—</strong><small>Calculated from recorded durations</small></article>
+                    <article class="profile-stat"><span>Distance flown</span><strong id="statDistance">—</strong><small>Only when distance data is available</small></article>
+                    <article class="profile-stat"><span>Average rating</span><strong id="statAvgRating">—</strong><small>Across flights with a rating</small></article>
+                    <article class="profile-stat"><span>Best rating</span><strong id="statBestRating">—</strong><small>Highest saved flight rating</small></article>
+                    <article class="profile-stat"><span>Aircraft types</span><strong id="statAircraft">—</strong><small>Unique aircraft recorded</small></article>
+                    <article class="profile-stat"><span>Routes flown</span><strong id="statRoutes">—</strong><small>Unique airport pairs recorded</small></article>
+                </div>
+
+                <div class="profile-expansion-grid">
+                    <section class="profile-card profile-expansion-card">
+                        <div class="profile-expansion-heading">
+                            <div><p class="profile-section-label">Career milestones</p><h2>Achievements &amp; badges</h2></div>
+                            <strong id="pilotAchievementCount">0 earned</strong>
+                        </div>
+                        <div id="pilotAchievements" class="profile-achievements"><p class="profile-empty">Loading achievements…</p></div>
+                    </section>
+                    <section class="profile-card profile-expansion-card">
+                        <div class="profile-expansion-heading">
+                            <div><p class="profile-section-label">Leaderboard</p><h2>Pilots around you</h2></div>
+                            <a href="ranking.html">Full ranking ↗</a>
+                        </div>
+                        <div id="pilotPeerCompare" class="profile-peer-list"><p class="profile-empty">Loading pilot comparison…</p></div>
+                    </section>
+                </div>
+
+                <div class="profile-layout">
+                    <div class="profile-main-column">
+                        <section class="profile-card">
+                            <div class="profile-card-header">
+                                <div class="pilot-avatar-large" id="pilotAvatar" aria-hidden="true">P</div>
+                                <div style="min-width:0;flex:1">
+                                    <h2 id="pilotDisplayName">Pilot</h2>
+                                    <p id="pilotMemberSince">Echo Air Group pilot</p>
+                                    <p id="pilotBio" class="profile-bio" hidden></p>
+                                    <span class="profile-rank-pill" id="pilotRankPill">Pilot rank</span>
+                                </div>
+                            </div>
+                            <div class="profile-card-body">
+                                <p class="profile-section-label">Rank progression</p>
+                                <div class="rank-progress">
+                                    <div class="rank-progress-top">
+                                        <strong id="rankProgressTitle">Current rank → Next rank</strong>
+                                        <span id="rankProgressPercent">—</span>
+                                    </div>
+                                    <div class="rank-progress-track" role="progressbar" aria-label="Progress to next pilot rank" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="rank-progress-fill" id="rankProgressFill"></div>
+                                    </div>
+                                    <p class="rank-progress-top" style="margin:12px 0 0"><strong id="rankProgressValue">—</strong></p>
+                                    <p class="rank-progress-note" id="rankProgressNote">Loading rank progress…</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="profile-card">
+                            <div class="flight-history-heading">
+                                <div>
+                                    <h2>Flight history</h2>
+                                    <p>Recorded routes, aircraft, durations, ratings and stars.</p>
+                                </div>
+                                <strong id="flightHistoryCount">—</strong>
+                            </div>
+                            <div class="profile-toolbar">
+                                <div>
+                                    <label for="flightSearch">Search flight records</label>
+                                    <input id="flightSearch" type="search" placeholder="Search route, aircraft or date…" autocomplete="off">
+                                </div>
+                                <div class="profile-empty" style="padding:0!important;text-align:left!important">Flight history is read-only and comes from saved NewSky records.</div>
+                            </div>
+                            <div class="profile-table-wrap">
+                                <table class="flight-table">
+                                    <thead><tr>
+                                        <th>Date</th><th>Route</th><th>Aircraft</th><th>Duration</th>
+                                        <th>Rating</th><th>Distance</th><th>Stars</th>
+                                    </tr></thead>
+                                    <tbody id="pilotFlightRows">
+                                        <tr><td colspan="7" class="profile-empty">Loading flights…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="flightHistoryFooter" class="profile-card-footer">
+                                Flight information is displayed as recorded. Missing fields are shown as unavailable rather than guessed.
+                            </div>
+                        </section>
+                    </div>
+
+                    <aside class="profile-sidebar">
+                        <section class="profile-card profile-sidebar-card">
+                            <h2>Pilot overview</h2>
+                            <div class="side-stat-list">
+                                <div class="side-stat-row"><span>Leaderboard position</span><strong id="sidePosition">—</strong></div>
+                                <div class="side-stat-row"><span>Current rank</span><strong id="sideRank">—</strong></div>
+                                <div class="side-stat-row"><span>Average stars / flight</span><strong id="sideAvgStars">—</strong></div>
+                                <div class="side-stat-row"><span>Latest flight</span><strong id="sideLatestFlight">—</strong></div>
+                                <div class="side-stat-row"><span>Member since</span><strong id="sideMemberSince">—</strong></div>
+                            </div>
+                        </section>
+                        <section class="profile-card profile-sidebar-card">
+                            <h2>Recent activity</h2>
+                            <div id="recentActivity" class="recent-activity-list">
+                                <div class="profile-empty">Loading recent activity…</div>
+                            </div>
+                        </section>
+                        <section class="profile-sidebar-card">
+                            <h2>Explore Echo</h2>
+                            <div class="side-stat-list">
+                                <div class="side-stat-row"><span>Compare pilot rankings</span><strong><a href="ranking.html">Pilot Dashboard ↗</a></strong></div>
+                                <div class="side-stat-row"><span>Explore our aircraft</span><strong><a href="fleet.html">Fleet Center ↗</a></strong></div>
+                                <div class="side-stat-row"><span>Plan a route</span><strong><a href="booking.html">Book a flight ↗</a></strong></div>
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>
+
+    <div class="container">
+
+        <div class="foot-top">
+
+            <div>
+
+                <a class="brand" href="index.html">
+
+                    <img
+                        class="brand-logo"
+                        src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                        alt="Echo Air Group Logo"
+                    >
+
+                    <div class="brand-text">
+                        ECHO AIR GROUP
+                        <small>6L · ECV · CLOVER</small>
+                    </div>
+
+                </a>
+
+                <p style="max-width:450px">
+                    Virtual aviation. Real passion.
+                    A community built for pilots who love
+                    the world of flight simulation.
+                </p>
+
+                <div class="footer-social">
+
+                    <a
+                        href="https://discord.gg/e7ePxYA24"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Discord"
+                    >
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL3851zWBAakGfTIxIoavLpD9xempKolcjVkbw-HmqvrpX_orWo4J7FMgr84kloUD2WyNy33gU7V6uQoLq3_g3esyH0N_u-oEsU5-w8CCR&s=10"
+                            alt="Discord"
+                        >
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@echoairgroup"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="TikTok"
+                    >
+                        <img
+                            src="https://sf-static.tiktokcdn.com/obj/eden-sg/uhtyvueh7nulogpoguhm/tiktok-icon2.png"
+                            alt="TikTok"
+                        >
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="foot-links">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="fleet.html">Fleet</a>
+                <a href="routes.html">Routes</a>
+                <a href="team.html">Team</a>
+                <a href="#news">News</a>
+                <a href="join.html">Join Us</a>
+                <a href="manual.html">Pilot Manual</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+                <a href="booking.html">Book a flight</a>
+                <a href="join.html">Register</a>
+                <a href="#operations">Operations</a>
+                <a href="#faq">FAQ</a>
+
+            </div>
+
+        </div>
+
+        <div class="copy">
+            <span>© 2026 Echo Air Group. Virtual airline.</span>
+            <span>Not affiliated with any real-world airline.</span>
+        </div>
+
+    </div>
+
+</footer>
+<script src="site-shell.js?v=20261218-my-echo"></script>
+<script src="site-content.js"></script>
+<script src="pilot-profile.js"></script>
+<script src="pilot-profile-enhancements.js"></script>
+</body>
+</html>

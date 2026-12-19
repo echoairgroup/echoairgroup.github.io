@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="description" content="Meet the people behind Echo Air Group and discover the team supporting our virtual airline and pilot community.">
+<title>Team — Echo Air Group</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================================================
+   ECHO AIR GROUP — TEAM PAGE
+   Shared header / footer / motion system
+   ========================================================= */
+
+
+/* =========================================================
+   FIXED HEADER
+   ========================================================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+
+    z-index: 9999;
+
+    background: #090d08;
+
+    transition:
+        background 0.35s ease,
+        box-shadow 0.35s ease,
+        backdrop-filter 0.35s ease,
+        height 0.35s ease;
+}
+
+header.scrolled {
+    background: rgba(9, 13, 8, 0.82);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 6px 30px rgba(0,0,0,0.14);
+}
+
+
+/* =========================================================
+   HEADER CONTENT
+   ========================================================= */
+
+header .nav {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* =========================================================
+   HEADER LOGO
+   ========================================================= */
+
+.header-logo {
+    height: 52px;
+    width: auto;
+
+    display: block;
+    object-fit: contain;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.header-logo:hover {
+    transform: scale(1.03);
+}
+
+
+/* =========================================================
+   DESKTOP NAVIGATION
+   ========================================================= */
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.navlinks a {
+    position: relative;
+
+    color: #d9ded6;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 8px 0;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.navlinks a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: #ace336;
+
+    border-radius: 999px;
+
+    transition: width 0.3s ease;
+}
+
+.navlinks a:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.navlinks a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   REGISTER BUTTON
+   ========================================================= */
+
+.register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 0 18px;
+
+    border-radius: 10px;
+
+    background: #ace336;
+    color: #101410;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.register:hover {
+    transform: translateY(-2px);
+
+    background: #b9ed4c;
+
+    box-shadow:
+        0 8px 24px rgba(172,227,54,0.18);
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+   ========================================================= */
+
+.menu {
+    display: none;
+
+    border: 0;
+    background: transparent;
+
+    color: white;
+
+    font-size: 28px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    padding: 8px;
+}
+
+
+/* =========================================================
+   MOBILE NAVIGATION
+   ========================================================= */
+
+.mobileNav {
+    position: absolute;
+
+    top: 100px;
+    left: 0;
+
+    width: 100%;
+
+    background: rgba(9,13,8,0.98);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-top: 1px solid rgba(255,255,255,0.06);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.mobileNav.open {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.mobileNav .container {
+    display: flex;
+    flex-direction: column;
+
+    padding-top: 12px;
+    padding-bottom: 18px;
+}
+
+.mobileNav a {
+    color: #d9ded6;
+
+    text-decoration: none;
+
+    padding: 13px 0;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+
+    transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.mobileNav a:hover {
+    color: #ace336;
+    padding-left: 5px;
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+body {
+    padding-top: 100px;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   SMOOTH SCROLL
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* =========================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================= */
+
+.reveal,
+.reveal-left,
+.reveal-right {
+    opacity: 0;
+
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s ease;
+}
+
+.reveal {
+    transform: translateY(35px);
+}
+
+.reveal-left {
+    transform: translateX(-45px);
+}
+
+.reveal-right {
+    transform: translateX(45px);
+}
+
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+
+/* =========================================================
+   TEAM GRID
+   ========================================================= */
+
+.team-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+
+/* =========================================================
+   TEAM CARDS
+   ========================================================= */
+
+.person {
+    background: #ffffff;
+
+    border: 1px solid #e1e6df;
+
+    border-radius: 18px;
+
+    padding: 28px 22px;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.05);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.person:hover {
+    transform: translateY(-7px);
+
+    border-color: #d4dfcc;
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,0.10);
+}
+
+
+/* =========================================================
+   AVATAR
+   ========================================================= */
+
+.avatar {
+    width: 82px;
+    height: 82px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eef5e7;
+    color: #6b9820;
+
+    font-weight: 800;
+    font-size: 18px;
+
+    border: 2px solid #dce8d2;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.person:hover .avatar {
+    transform: scale(1.05);
+
+    background: #e7f1dc;
+}
+
+.person h3 {
+    margin: 0 0 7px;
+}
+
+.person p {
+    color: #707970;
+    margin: 5px 0;
+}
+
+.person .role {
+    color: #6b9820;
+
+    font-weight: 700;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    background: #090d08;
+
+    color: white;
+
+    padding: 55px 0 24px;
+}
+
+footer .foot-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 60px;
+}
+
+footer .brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    text-decoration: none;
+    color: white;
+
+    margin-bottom: 16px;
+}
+
+footer .brand-logo {
+    width: 52px;
+    height: 52px;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+footer .brand-text {
+    display: flex;
+    flex-direction: column;
+
+    color: white;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+}
+
+footer .brand-text small {
+    color: #8f988c;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    margin-top: 3px;
+}
+
+footer p {
+    color: #8f988c;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   FOOTER LINKS
+   ========================================================= */
+
+footer .foot-links {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(110px, 1fr));
+
+    gap: 11px 35px;
+
+    min-width: 300px;
+}
+
+footer .foot-links a {
+    position: relative;
+
+    color: #cbd2c7;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+footer .foot-links a:hover {
+    color: #ace336;
+
+    transform: translateX(3px);
+}
+
+
+/* =========================================================
+   FOOTER SOCIALS
+   ========================================================= */
+
+.footer-social {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.08);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.footer-social a:hover {
+    transform: translateY(-3px);
+
+    background: rgba(255,255,255,0.15);
+}
+
+.footer-social img {
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* =========================================================
+   COPYRIGHT
+   ========================================================= */
+
+footer .copy {
+    margin-top: 40px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid rgba(255,255,255,0.08);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #737c70;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   BACK TO TOP
+   ========================================================= */
+
+.back-to-top {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    border-radius: 12px;
+
+    background: rgba(9,13,8,0.88);
+
+    color: #ace336;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    z-index: 9998;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(12px);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease,
+        background 0.25s ease;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: rgba(172,227,54,0.12);
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .navlinks {
+        gap: 17px;
+    }
+
+    .navlinks a {
+        font-size: 13px;
+    }
+
+    .register {
+        padding: 0 14px;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    header {
+        height: 82px;
+    }
+
+    body {
+        padding-top: 82px;
+    }
+
+    .header-logo {
+        height: 48px;
+    }
+
+    .navlinks,
+    header .register {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .mobileNav {
+        top: 82px;
+    }
+
+    .team-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    footer .foot-top {
+        flex-direction: column;
+
+        gap: 35px;
+    }
+
+    footer .foot-links {
+        min-width: 0;
+
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    header {
+        height: 72px;
+    }
+
+    body {
+        padding-top: 72px;
+    }
+
+    .header-logo {
+        height: 42px;
+    }
+
+    .mobileNav {
+        top: 72px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    footer {
+        padding: 42px 0 20px;
+    }
+
+    footer .brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    footer .foot-links {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 11px 20px;
+    }
+
+    footer .copy {
+        flex-direction: column;
+
+        gap: 7px;
+
+        margin-top: 28px;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+
+        width: 42px;
+        height: 42px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+</style>
+
+    <link rel="stylesheet" href="site-shell.css">
+
+    
+    
+    
+    
+    <link rel="icon" href="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913?v=20261102-1">
+</head>
+
+
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header id="siteHeader">
+    <div class="container nav">
+
+        <a class="brand" href="index.html" aria-label="Echo Air Group home">
+            <img
+                class="brand-logo"
+                src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                alt="Echo Air Group Logo"
+            >
+            <div class="brand-text">
+                ECHO AIR GROUP
+                <small>6L · ECV · CLOVER</small>
+            </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary navigation">
+            <a class="active" href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+        </nav>
+
+        <a class="register" href="join.html">REGISTER</a>
+
+        <button
+            class="menu"
+            id="menuButton"
+            onclick="toggleMenu()"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+        >☰</button>
+
+    </div>
+
+    <div id="mobileNav" class="mobileNav">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+            <a href="join.html">Register</a>
+        </div>
+    </div>
+</header>
+
+
+
+<!-- =========================================================
+     MAIN
+     ========================================================= -->
+
+<main id="main-content">
+
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+    <section class="pagehero reveal">
+
+        <div class="container">
+
+            <span class="pill">
+                People Behind Echo
+            </span>
+
+            <h1>
+                Meet the <span>team.</span>
+            </h1>
+
+            <p>
+                The people behind Echo Air Group and our virtual aviation community.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TEAM
+         ===================================================== -->
+
+    <section class="content-section">
+
+        <div class="container">
+
+            <div class="team-grid">
+
+
+                <!-- CEO -->
+
+                <div class="person reveal">
+
+                    <div class="avatar">
+                        CEO
+                    </div>
+
+                    <h3>
+                        Christian Ohms
+                    </h3>
+
+                    <p>
+                        Founder
+                    </p>
+
+                    <p class="role">
+                        Founder
+                    </p>
+
+                </div>
+
+
+                <!-- OPERATIONS -->
+
+                <div class="person reveal">
+
+                    <div class="avatar">
+                        OPS
+                    </div>
+
+                    <h3>
+                        Eliaz Törnqvist
+                    </h3>
+
+                    <p>
+                        Owner
+                    </p>
+
+                    <p class="role">
+                        Leadership
+                    </p>
+
+                </div>
+
+
+                <!-- COMMUNITY -->
+
+                <div class="person reveal">
+
+                    <div class="avatar">
+                        COM
+                    </div>
+
+                    <h3>
+                        Slaagi
+                    </h3>
+
+                    <p>
+                        Fleet Manager
+                    </p>
+
+                    <p class="role">
+                        Fleet
+                    </p>
+
+                </div>
+
+
+                <!-- TRAINING -->
+
+                <div class="person reveal">
+
+                    <div class="avatar">
+                        TRN
+                    </div>
+
+                    <h3>
+                        Tom
+                    </h3>
+
+                    <p>
+                        Social Media Manager
+                    </p>
+
+                    <p class="role">
+                        Communications
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="foot-top">
+
+            <div>
+
+                <a class="brand" href="index.html">
+
+                    <img
+                        class="brand-logo"
+                        src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                        alt="Echo Air Group Logo"
+                    >
+
+                    <div class="brand-text">
+                        ECHO AIR GROUP
+                        <small>6L · ECV · CLOVER</small>
+                    </div>
+
+                </a>
+
+                <p style="max-width:450px">
+                    Virtual aviation. Real passion.
+                    A community built for pilots who love
+                    the world of flight simulation.
+                </p>
+
+                <div class="footer-social">
+
+                    <a
+                        href="https://discord.gg/e7ePxYA24"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Discord"
+                    >
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL3851zWBAakGfTIxIoavLpD9xempKolcjVkbw-HmqvrpX_orWo4J7FMgr84kloUD2WyNy33gU7V6uQoLq3_g3esyH0N_u-oEsU5-w8CCR&s=10"
+                            alt="Discord"
+                        >
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@echoairgroup"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="TikTok"
+                    >
+                        <img
+                            src="https://sf-static.tiktokcdn.com/obj/eden-sg/uhtyvueh7nulogpoguhm/tiktok-icon2.png"
+                            alt="TikTok"
+                        >
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="foot-links">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="fleet.html">Fleet</a>
+                <a href="routes.html">Routes</a>
+                <a href="team.html">Team</a>
+                <a href="#news">News</a>
+                <a href="join.html">Join Us</a>
+                <a href="manual.html">Pilot Manual</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+                <a href="booking.html">Book a flight</a>
+                <a href="join.html">Register</a>
+                <a href="#operations">Operations</a>
+                <a href="#faq">FAQ</a>
+
+            </div>
+
+        </div>
+
+        <div class="copy">
+            <span>© 2026 Echo Air Group. Virtual airline.</span>
+            <span>Not affiliated with any real-world airline.</span>
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     BACK TO TOP
+     ========================================================= -->
+
+<button
+    id="backToTop"
+    class="back-to-top"
+    aria-label="Back to top"
+    type="button"
+>
+    ↑
+</button>
+
+
+
+<!-- =========================================================
+     SCRIPTS
+     ========================================================= -->
+
+<script src="script.js"></script>
+
+<script>
+
+/* =========================================================
+   HEADER SCROLL EFFECT
+   ========================================================= */
+
+const header = document.getElementById("siteHeader");
+
+function updateHeader() {
+
+    if (!header) return;
+
+    if (window.scrollY > 30) {
+
+        header.classList.add("scrolled");
+
+    } else {
+
+        header.classList.remove("scrolled");
+
+    }
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateHeader,
+    { passive: true }
+);
+
+updateHeader();
+
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+
+function toggleMenu() {
+
+    const mobileNav =
+        document.getElementById("mobileNav");
+
+    const menu =
+        document.querySelector(".menu");
+
+    if (!mobileNav) return;
+
+    const isOpen =
+        mobileNav.classList.toggle("open");
+
+    if (menu) {
+
+        menu.setAttribute(
+            "aria-expanded",
+            isOpen ? "true" : "false"
+        );
+
+    }
+
+}
+
+
+/* Close mobile menu when clicking a link */
+
+document
+    .querySelectorAll(".mobileNav a")
+    .forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            const mobileNav =
+                document.getElementById("mobileNav");
+
+            const menu =
+                document.querySelector(".menu");
+
+            mobileNav?.classList.remove("open");
+
+            menu?.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        });
+
+    });
+
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+
+const revealElements =
+    document.querySelectorAll(
+        ".reveal, .reveal-left, .reveal-right"
+    );
+
+const revealObserver =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    revealObserver.unobserve(
+                        entry.target
+                    );
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -50px 0px"
+        }
+    );
+
+
+revealElements.forEach(element => {
+
+    revealObserver.observe(element);
+
+});
+
+
+/* =========================================================
+   BACK TO TOP
+   ========================================================= */
+
+const backToTop =
+    document.getElementById("backToTop");
+
+function updateBackToTop() {
+
+    if (!backToTop) return;
+
+    if (window.scrollY > 500) {
+
+        backToTop.classList.add("show");
+
+    } else {
+
+        backToTop.classList.remove("show");
+
+    }
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateBackToTop,
+    { passive: true }
+);
+
+updateBackToTop();
+
+
+if (backToTop) {
+
+    backToTop.addEventListener(
+        "click",
+        () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   ESCAPE KEY — CLOSE MOBILE MENU
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key !== "Escape") return;
+
+        const mobileNav =
+            document.getElementById("mobileNav");
+
+        const menu =
+            document.querySelector(".menu");
+
+        mobileNav?.classList.remove("open");
+
+        menu?.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+);
+
+</script>
+
+
+    <script src="site-shell.js?v=20261218-my-echo"></script>
+
+    <script src="site-content.js"></script>
+
+</body>
+</html>

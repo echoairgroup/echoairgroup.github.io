@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d08">
+  <meta name="description" content="Real Echo Air Group routes, based on completed NewSky flights.">
+  <title>Routes — Echo Air Group</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site-shell.css">
+  <link rel="stylesheet" href="routes-page.css">
+    
+    
+    
+    
+    <link rel="icon" href="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913?v=20261102-1">
+</head>
+<body>
+<a class="skip-link" href="#eagRoutesPage">Skip to content</a>
+<header id="siteHeader">
+    <div class="container nav">
+
+        <a class="brand" href="index.html" aria-label="Echo Air Group home">
+            <img
+                class="brand-logo"
+                src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                alt="Echo Air Group Logo"
+            >
+            <div class="brand-text">
+                ECHO AIR GROUP
+                <small>6L · ECV · CLOVER</small>
+            </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary navigation">
+            <a class="active" href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+        </nav>
+
+        <a class="register" href="join.html">REGISTER</a>
+
+        <button
+            class="menu"
+            id="menuButton"
+            onclick="toggleMenu()"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+        >☰</button>
+
+    </div>
+
+    <div id="mobileNav" class="mobileNav">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+            <a href="join.html">Register</a>
+        </div>
+    </div>
+</header>
+
+<main id="eagRoutesPage">
+  <section class="pagehero">
+    <div class="container">
+      <span class="pill">Our network · Powered by NewSky</span>
+      <h1>Routes we <span>fly.</span></h1>
+      <p>Explore the destinations our pilots have actually flown. Every route shown here is built from completed Echo Air Group flight records — no placeholder schedules or invented destinations.</p>
+      <div class="route-hero-actions">
+        <a class="btn btn-primary" href="#route-network">Explore our network</a>
+        <a class="btn btn-outline" href="https://newsky.app/map/ecv" target="_blank" rel="noopener noreferrer">Open NewSky live map ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="route-network-section" id="route-network">
+    <div class="container">
+      <div class="route-section-heading">
+        <div>
+          <span class="route-eyebrow">The Echo network</span>
+          <h2>Our flown <span>routes.</span></h2>
+          <p>Routes are added automatically when NewSky synchronizes a completed flight. Managers can archive or restore a route in the Admin Center without deleting its flight history.</p>
+        </div>
+        <div class="route-data-status"><span class="route-live-indicator"></span><span id="eagRoutesUpdated">Connecting to NewSky data…</span></div>
+      </div>
+      <div id="eagRouteStats" class="route-stats" aria-live="polite">
+        <div class="route-stat"><span>Routes recorded</span><strong>—</strong></div>
+        <div class="route-stat"><span>Active routes</span><strong>—</strong></div>
+        <div class="route-stat"><span>Archived routes</span><strong>—</strong></div>
+        <div class="route-stat"><span>Flights · last 30 days</span><strong>—</strong></div>
+      </div>
+      <div class="route-toolbar">
+        <label class="route-search"><span aria-hidden="true">⌕</span><input id="eagRouteSearch" type="search" placeholder="Search airport or route (e.g. EHAM)…" autocomplete="off" aria-label="Search flown routes"></label>
+        <label class="route-filter-label" for="eagRouteFilter">Show</label>
+        <select id="eagRouteFilter" class="route-filter">
+          <option value="all">All routes</option><option value="active">Active routes</option><option value="archived">Archived routes</option>
+        </select>
+        <span id="eagRouteCount" class="route-result-count">Loading routes…</span>
+      </div>
+      <div id="eagRouteCards" class="route-card-grid"><div class="route-empty-state">Loading routes from imported NewSky flights…</div></div>
+      <div class="route-more-wrap"><button id="eagRouteMoreRoutes" class="route-more-button" type="button" hidden>Show more routes</button></div>
+      <p class="route-footnote">“Active” and “Archived” are website network-management labels. They do not mirror NewSky’s unpublished schedule list. Archiving a route never removes the underlying completed flight records.</p>
+    </div>
+  </section>
+
+  <section class="route-history-section" id="recent-flights">
+    <div class="container">
+      <div class="route-section-heading route-history-heading">
+        <div>
+          <span class="route-eyebrow">Recent operations</span>
+          <h2>Flights from the <span>last 30 days.</span></h2>
+          <p>See where Echo pilots have departed from and landed. The map and flight list update as NewSky imports new completed flights.</p>
+        </div>
+        <a class="route-live-map-link" href="https://newsky.app/map/ecv" target="_blank" rel="noopener noreferrer">View live traffic on NewSky ↗</a>
+      </div>
+      <div id="eagRecentSummary" class="route-recent-summary"><span class="route-summary-chip">Loading recent flight activity…</span></div>
+      <div class="route-map-card">
+        <div class="route-map-card-heading">
+          <div><strong>Echo Air Group flight map</strong><span>Recorded departure → arrival pairs · last 30 days</span></div>
+          <span class="route-map-legend"><i></i> Flown route</span>
+        </div>
+        <div id="eagFlownRoutesMap" class="eag-routes-map" role="img" aria-label="Map showing airports and routes of Echo Air Group flights completed in the last 30 days"><div class="route-map-loading">Loading route map…</div></div>
+        <p class="route-map-note">This is a map of completed flight history, not a live aircraft-position tracker. Airport coordinates are matched using public airport reference data.</p>
+      </div>
+      <div class="route-flights-heading">
+        <div><h3>Recent completed flights</h3><p>Every row represents a flight imported from a linked Echo pilot account.</p></div>
+        <span id="eagFlightCount" class="route-flight-count">— flights</span>
+      </div>
+      <div id="eagRouteFlights" class="route-flight-table-wrap"><div class="route-empty-state">Loading recent flights…</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+
+    <div class="container">
+
+        <div class="foot-top">
+
+            <div>
+
+                <a class="brand" href="index.html">
+
+                    <img
+                        class="brand-logo"
+                        src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                        alt="Echo Air Group Logo"
+                    >
+
+                    <div class="brand-text">
+                        ECHO AIR GROUP
+                        <small>6L · ECV · CLOVER</small>
+                    </div>
+
+                </a>
+
+                <p style="max-width:450px">
+                    Virtual aviation. Real passion.
+                    A community built for pilots who love
+                    the world of flight simulation.
+                </p>
+
+                <div class="footer-social">
+
+                    <a
+                        href="https://discord.gg/e7ePxYA24"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Discord"
+                    >
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL3851zWBAakGfTIxIoavLpD9xempKolcjVkbw-HmqvrpX_orWo4J7FMgr84kloUD2WyNy33gU7V6uQoLq3_g3esyH0N_u-oEsU5-w8CCR&s=10"
+                            alt="Discord"
+                        >
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@echoairgroup"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="TikTok"
+                    >
+                        <img
+                            src="https://sf-static.tiktokcdn.com/obj/eden-sg/uhtyvueh7nulogpoguhm/tiktok-icon2.png"
+                            alt="TikTok"
+                        >
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="foot-links">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="fleet.html">Fleet</a>
+                <a href="routes.html">Routes</a>
+                <a href="team.html">Team</a>
+                <a href="#news">News</a>
+                <a href="join.html">Join Us</a>
+                <a href="manual.html">Pilot Manual</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+                <a href="booking.html">Book a flight</a>
+                <a href="join.html">Register</a>
+                <a href="#operations">Operations</a>
+                <a href="#faq">FAQ</a>
+
+            </div>
+
+        </div>
+
+        <div class="copy">
+            <span>© 2026 Echo Air Group. Virtual airline.</span>
+            <span>Not affiliated with any real-world airline.</span>
+        </div>
+
+    </div>
+
+</footer>
+<script src="site-shell.js?v=20261218-my-echo"></script>
+<script src="site-content.js"></script>
+<script src="flown-routes.js"></script>
+</body>
+</html>

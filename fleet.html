@@ -1,0 +1,2472 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#101410">
+<meta name="description" content="Echo Air Group fleet — explore our virtual airline aircraft.">
+
+<title>Fleet — Echo Air Group</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* ============================================================
+   ECHO AIR GROUP — FLEET PAGE
+   SHARED HEADER + FOOTER + MOTION SYSTEM
+   ============================================================ */
+
+:root {
+    --green: #ace336;
+    --green-dark: #6e9c1e;
+    --green-soft: #eef6df;
+
+    --black: #090d08;
+    --dark: #101410;
+    --dark-2: #151b13;
+    --dark-3: #202b1b;
+
+    --white: #ffffff;
+    --light: #f5f7f3;
+
+    --text: #273025;
+    --muted: #687267;
+
+    --line: rgba(255,255,255,.09);
+    --light-line: #e0e6dc;
+
+    --shadow: 0 20px 60px rgba(20,30,15,.10);
+
+    --radius: 20px;
+    --header-height: 100px;
+}
+
+
+/* ============================================================
+   GLOBAL
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+
+    font-family: Inter, Arial, sans-serif;
+
+    color: var(--text);
+    background: var(--white);
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+button {
+    border: 0;
+}
+
+::selection {
+    background: var(--green);
+    color: var(--black);
+}
+
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 20px;
+
+    z-index: 99999;
+
+    padding: 12px 16px;
+
+    border-radius: 10px;
+
+    background: var(--green);
+    color: var(--black);
+
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: top .2s ease;
+}
+
+.skip-link:focus {
+    top: 20px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 4px;
+}
+
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+
+.container {
+    width: min(1180px, calc(100% - 50px));
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+header {
+    position: fixed;
+
+    inset: 0 0 auto 0;
+
+    z-index: 1000;
+
+    width: 100%;
+
+    background: rgba(9,13,8,1);
+
+    border-bottom: 1px solid rgba(255,255,255,.06);
+
+    transition:
+        background .3s ease,
+        backdrop-filter .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+}
+
+header.scrolled {
+    background: rgba(9,13,8,.82);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(172,227,54,.14);
+
+    box-shadow:
+        0 8px 35px rgba(0,0,0,.25);
+}
+
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.nav {
+    min-height: var(--header-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+/* ============================================================
+   BRAND
+   ============================================================ */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+    flex-shrink: 0;
+
+    color: var(--white);
+
+    text-decoration: none;
+}
+
+.header-logo {
+    width: 58px;
+    height: 58px;
+
+    display: block;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+}
+
+.brand-text {
+    margin-left: 12px;
+
+    color: var(--white);
+
+    font-size: 14px;
+    font-weight: 900;
+
+    letter-spacing: .04em;
+
+    line-height: 1.2;
+}
+
+.brand-text small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--green);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: .1em;
+}
+
+
+/* ============================================================
+   DESKTOP NAVIGATION
+   ============================================================ */
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 20px;
+
+    margin-left: auto;
+}
+
+.navlinks a {
+    position: relative;
+
+    color: rgba(255,255,255,.9);
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition:
+        color .2s ease,
+        transform .2s ease;
+}
+
+.navlinks a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 100%;
+    bottom: -8px;
+
+    height: 2px;
+
+    background: var(--green);
+
+    transition: right .25s ease;
+}
+
+.navlinks a:hover,
+.navlinks a.active {
+    color: var(--green);
+}
+
+.navlinks a:hover::after,
+.navlinks a.active::after {
+    right: 0;
+}
+
+
+/* ============================================================
+   REGISTER BUTTON
+   ============================================================ */
+
+.register {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+    background: var(--green);
+
+    color: #17200f;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 900;
+
+    white-space: nowrap;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.register:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 30px rgba(172,227,54,.25);
+}
+
+
+/* ============================================================
+   MOBILE MENU BUTTON
+   ============================================================ */
+
+.menu {
+    display: none;
+
+    padding: 10px 13px;
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,.05);
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.menu:hover {
+    background: rgba(255,255,255,.1);
+
+    border-color: rgba(172,227,54,.3);
+
+    transform: translateY(-1px);
+}
+
+
+/* ============================================================
+   MOBILE NAVIGATION
+   ============================================================ */
+
+.mobileNav {
+    display: none;
+
+    background: rgba(9,13,8,.98);
+
+    border-top: 1px solid rgba(255,255,255,.06);
+
+    animation: mobileNavIn .25s ease;
+}
+
+.mobileNav.open {
+    display: block;
+}
+
+.mobileNav .container {
+    padding: 15px 0 25px;
+}
+
+.mobileNav a {
+    display: block;
+
+    padding: 14px 0;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+
+    font-size: 15px;
+    font-weight: 800;
+
+    transition:
+        color .2s ease,
+        padding-left .2s ease;
+}
+
+.mobileNav a:hover,
+.mobileNav a.active {
+    color: var(--green);
+
+    padding-left: 5px;
+}
+
+@keyframes mobileNavIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ============================================================
+   FLEET HERO
+   ============================================================ */
+
+.pagehero {
+    position: relative;
+
+    overflow: hidden;
+
+    padding:
+        calc(var(--header-height) + 100px)
+        0
+        110px;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(172,227,54,.14),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #10150f 0%,
+            #172016 50%,
+            #0d110c 100%
+        );
+}
+
+.pagehero::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: .08;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.05) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.05) 1px,
+            transparent 1px
+        );
+
+    background-size: 70px 70px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent
+        );
+}
+
+.pagehero::after {
+    content: "✈";
+
+    position: absolute;
+
+    right: 5%;
+    bottom: -100px;
+
+    color: rgba(255,255,255,.025);
+
+    font-size: 420px;
+
+    transform: rotate(-8deg);
+
+    pointer-events: none;
+}
+
+.pagehero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.pagehero .pill {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 9px 15px;
+
+    border-radius: 999px;
+
+    background: rgba(172,227,54,.1);
+
+    border: 1px solid rgba(172,227,54,.3);
+
+    color: var(--green);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: .06em;
+
+    text-transform: uppercase;
+}
+
+.pagehero h1 {
+    margin: 25px 0 18px;
+
+    font-size: clamp(48px, 7vw, 82px);
+
+    line-height: .98;
+
+    letter-spacing: -.06em;
+}
+
+.pagehero h1 span {
+    color: var(--green);
+}
+
+.pagehero p {
+    max-width: 680px;
+
+    margin: 0;
+
+    color: #c6cdc2;
+
+    font-size: 18px;
+
+    line-height: 1.85;
+}
+
+
+/* ============================================================
+   CONTENT SECTION
+   ============================================================ */
+
+.content-section {
+    padding: 110px 0;
+
+    background: white;
+}
+
+
+/* ============================================================
+   FLEET CARDS
+   ============================================================ */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 30px;
+}
+
+.cards .card {
+    overflow: hidden;
+
+    background: white;
+
+    border: 1px solid #e1e6df;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.05);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.cards .card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.10);
+}
+
+
+/* ============================================================
+   AIRCRAFT IMAGES
+   ============================================================ */
+
+.plane-art {
+    position: relative;
+
+    overflow: hidden;
+
+    height: 300px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    border-radius: 100px 100px 0 0;
+}
+
+.plane-art img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+
+    border-radius: 100px 100px 0 0;
+
+    transition:
+        transform .55s ease;
+}
+
+.card:hover .plane-art img {
+    transform: scale(1.04);
+}
+
+.plane-art .plane-tag {
+    position: absolute;
+    z-index: 2;
+}
+
+
+/* ============================================================
+   CARD BODY
+   ============================================================ */
+
+.card-body {
+    padding: 25px;
+}
+
+.card-body h3 {
+    margin: 0 0 8px;
+
+    font-size: 24px;
+
+    letter-spacing: -.03em;
+}
+
+.card-body .role {
+    margin: 0 0 22px;
+
+    color: var(--green-dark);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: .08em;
+}
+
+.specs {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.spec {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.spec small {
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: .08em;
+}
+
+.spec b {
+    color: var(--text);
+
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   DARK SECTION
+   ============================================================ */
+
+.dark-section {
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 110px 0;
+
+    background: var(--dark);
+
+    color: white;
+}
+
+.dark-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    right: -180px;
+    top: -180px;
+
+    border-radius: 50%;
+
+    background: rgba(172,227,54,.08);
+
+    filter: blur(70px);
+
+    pointer-events: none;
+}
+
+.dark-section .container {
+    position: relative;
+
+    z-index: 2;
+}
+
+.section-head {
+    max-width: 760px;
+
+    margin-bottom: 45px;
+}
+
+.section-head h2 {
+    margin: 10px 0 18px;
+
+    font-size: clamp(36px, 5vw, 58px);
+
+    line-height: 1.02;
+
+    letter-spacing: -.05em;
+}
+
+.section-head h2 span {
+    color: var(--green);
+}
+
+.section-head p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+.dark-section .section-head {
+    margin-bottom: 0;
+}
+
+.dark-section .section-head p {
+    color: #aeb7aa;
+}
+
+.eyebrow {
+    color: var(--green-dark);
+
+    font-size: 11px;
+    font-weight: 900;
+
+    letter-spacing: .14em;
+
+    text-transform: uppercase;
+}
+
+.dark-section .eyebrow {
+    color: var(--green);
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+footer {
+    padding: 60px 0 25px;
+
+    background: var(--black);
+
+    color: white;
+}
+
+.foot-top {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+footer .brand {
+    margin-bottom: 18px;
+}
+
+footer .brand-logo {
+    width: 55px;
+    height: 55px;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+footer .brand-text {
+    margin-left: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    line-height: 1.2;
+
+    font-weight: 900;
+}
+
+footer .brand-text small {
+    margin-top: 4px;
+
+    color: var(--green);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: .1em;
+}
+
+footer p {
+    margin: 0;
+
+    color: #8f988c;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   FOOTER LINKS
+   ============================================================ */
+
+.foot-links {
+    display: grid;
+
+    grid-template-columns: repeat(3, auto);
+
+    gap: 12px 28px;
+
+    max-width: 600px;
+
+    justify-content: end;
+}
+
+.foot-links a {
+    color: #aeb7aa;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition:
+        color .2s ease,
+        transform .2s ease;
+}
+
+.foot-links a:hover {
+    color: var(--green);
+
+    transform: translateX(2px);
+}
+
+
+/* ============================================================
+   FOOTER SOCIAL
+   ============================================================ */
+
+.footer-social {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 22px;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: rgba(255,255,255,.06);
+
+    border: 1px solid rgba(255,255,255,.1);
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        border-color .2s ease;
+}
+
+.footer-social a:hover {
+    transform: translateY(-3px);
+
+    background: rgba(172,227,54,.12);
+
+    border-color: rgba(172,227,54,.25);
+}
+
+.footer-social img {
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+}
+
+
+/* ============================================================
+   COPYRIGHT
+   ============================================================ */
+
+.copy {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 40px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,.08);
+
+    color: #687267;
+
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+
+.back-top {
+    position: fixed;
+
+    z-index: 900;
+
+    right: 20px;
+    bottom: 20px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    border-radius: 12px;
+
+    background: rgba(9,13,8,.82);
+
+    color: var(--green);
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateY(10px);
+
+    backdrop-filter: blur(12px);
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease,
+        background .2s ease;
+}
+
+.back-top.visible {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+.back-top:hover {
+    background: rgba(9,13,8,.95);
+
+    transform: translateY(-3px);
+}
+
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+
+    transform: translateX(-35px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal-left.visible {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+
+    transform: translateX(35px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal-right.visible {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+
+/* ============================================================
+   STAGGER
+   ============================================================ */
+
+.reveal-delay-1 {
+    transition-delay: .1s;
+}
+
+.reveal-delay-2 {
+    transition-delay: .2s;
+}
+
+.reveal-delay-3 {
+    transition-delay: .3s;
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+
+        transform: none;
+    }
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1200px) {
+
+    .navlinks {
+        gap: 13px;
+    }
+
+    .navlinks a {
+        font-size: 11px;
+    }
+
+    .register {
+        padding: 11px 14px;
+
+        font-size: 11px;
+    }
+
+    .cards {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ============================================================
+   SMALL DESKTOP / TABLET
+   ============================================================ */
+
+@media (max-width: 1050px) {
+
+    .navlinks {
+        display: none;
+    }
+
+    .register {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+
+        margin-left: auto;
+    }
+
+    .foot-links {
+        grid-template-columns: repeat(2, auto);
+
+        justify-content: start;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 850px) {
+
+    :root {
+        --header-height: 82px;
+    }
+
+    .container {
+        width: min(100% - 32px, 700px);
+    }
+
+    .pagehero {
+        padding:
+            calc(var(--header-height) + 75px)
+            0
+            80px;
+    }
+
+    .pagehero h1 {
+        font-size: 50px;
+    }
+
+    .pagehero p {
+        font-size: 16px;
+    }
+
+    .content-section,
+    .dark-section {
+        padding: 80px 0;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .foot-top {
+        flex-direction: column;
+    }
+
+    .copy {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ============================================================
+   SMALL PHONES
+   ============================================================ */
+
+@media (max-width: 520px) {
+
+    :root {
+        --header-height: 76px;
+    }
+
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .nav {
+        min-height: 76px;
+    }
+
+    .header-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .brand-text {
+        font-size: 11px;
+    }
+
+    .brand-text small {
+        font-size: 8px;
+    }
+
+    .pagehero {
+        padding:
+            calc(var(--header-height) + 65px)
+            0
+            70px;
+    }
+
+    .pagehero h1 {
+        font-size: 43px;
+    }
+
+    .content-section,
+    .dark-section {
+        padding: 70px 0;
+    }
+
+    .plane-art {
+        height: 240px;
+    }
+
+    .card-body {
+        padding: 22px;
+    }
+
+    .foot-links {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px 25px;
+    }
+
+    .back-top {
+        right: 14px;
+        bottom: 14px;
+    }
+
+}
+
+
+/* ============================================================
+   VERY SMALL PHONES
+   ============================================================ */
+
+@media (max-width: 380px) {
+
+    .brand-text {
+        display: none;
+    }
+
+    .pagehero h1 {
+        font-size: 39px;
+    }
+
+}
+
+
+/* ============================================================
+   END CSS
+   ============================================================ */
+
+
+/* Interactive Fleet Center */
+.fleet-tools{display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(2,minmax(165px,.8fr)) auto;gap:13px;align-items:end;margin:0 0 13px;padding:20px;border:1px solid #e0e6dc;border-radius:18px;background:linear-gradient(135deg,#fff 20%,#f6f9f0);box-shadow:0 14px 38px rgba(20,30,15,.045)}
+.fleet-search-field,.fleet-filter-field{display:grid;gap:7px;min-width:0}
+.fleet-tools label{color:#59654f;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.fleet-tools input,.fleet-tools select{width:100%;min-height:45px;padding:11px 12px;border:1px solid #dce4d5;border-radius:10px;background:#fff;color:#263025;font:inherit;font-size:13px}
+.fleet-tools input:focus,.fleet-tools select:focus{outline:3px solid rgba(172,227,54,.32);border-color:#8cb82d}
+.fleet-result-count{align-self:center;color:#697563;font-size:12px;font-weight:800;white-space:nowrap}
+.fleet-disclaimer{margin:0 0 25px;color:#77816f;font-size:11px;line-height:1.6}
+.fcard[hidden]{display:none!important}
+.fcard-detail-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:17px;padding:11px 14px;border:1px solid rgba(110,156,30,.35);border-radius:10px;background:#f3f8e9;color:#486819;font:inherit;font-size:12px;font-weight:900;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.fcard-detail-btn:hover{transform:translateY(-2px);background:#e9f4d6}
+.fleet-dialog{width:min(740px,calc(100% - 28px));max-width:740px;max-height:min(88vh,900px);padding:0;overflow:auto;border:1px solid rgba(172,227,54,.23);border-radius:22px;background:#fff;color:#263025;box-shadow:0 35px 110px rgba(0,0,0,.42)}
+.fleet-dialog::backdrop{background:rgba(5,9,5,.76);backdrop-filter:blur(8px)}
+.fleet-dialog-header{position:relative;min-height:190px;background:#101710;color:white}
+.fleet-dialog-image{width:100%;height:260px;display:block;object-fit:cover;opacity:.88}
+.fleet-dialog-header-content{position:absolute;inset:auto 0 0;padding:26px;background:linear-gradient(transparent,rgba(7,12,7,.97))}
+.fleet-dialog-eyebrow{color:#c7ef7a;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.13em}
+.fleet-dialog-header h2{margin:7px 0 0;color:#fff;font-size:clamp(25px,5vw,39px);letter-spacing:-.04em}
+.fleet-dialog-close{position:absolute;z-index:3;right:14px;top:14px;width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(5,9,5,.7);color:#fff;font-size:22px;cursor:pointer}
+.fleet-dialog-body{padding:25px}
+.fleet-dialog-subtitle{margin:0 0 18px;color:#687267;line-height:1.7}
+.fleet-dialog-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.fleet-dialog-specs .spec-row{display:flex;flex-direction:column;gap:6px;padding:15px;border:1px solid #e3e9dd;border-radius:12px;background:#f7f9f4}
+.fleet-dialog-specs .spec-row span:first-child{color:#7a8473;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.07em}
+.fleet-dialog-specs .spec-row span:last-child{color:#283522;font-size:16px;font-weight:900}
+.fleet-dialog-note{margin:18px 0 0;color:#737d6b;font-size:11px;line-height:1.7}
+.fleet-dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fleet-dialog-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border-radius:10px;background:#ace336;color:#17200f;font-size:12px;font-weight:900;text-decoration:none}
+.fleet-dialog-actions button{min-height:44px;padding:11px 16px;border:1px solid #dce4d5;border-radius:10px;background:#fff;color:#3f4b37;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+@media(max-width:1000px){.fleet-tools{grid-template-columns:1fr 1fr}.fleet-result-count{grid-column:1/-1}}
+@media(max-width:540px){.fleet-tools{grid-template-columns:1fr;padding:15px}.fleet-result-count{grid-column:auto}.fleet-dialog-image{height:200px}.fleet-dialog-body{padding:18px}.fleet-dialog-specs{grid-template-columns:1fr 1fr}}
+
+/* Fleet aircraft cards: match the existing fcard markup */
+.cards {
+    align-items: stretch;
+}
+.cards > .fcard {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e0e6dc;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 34px rgba(12, 22, 9, .07);
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.cards > .fcard:hover {
+    transform: translateY(-5px);
+    border-color: #d2e4b6;
+    box-shadow: 0 22px 48px rgba(12, 22, 9, .13);
+}
+.fcard-visual {
+    position: relative;
+    min-height: 210px;
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #101710, #263521);
+}
+.fcard-visual::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, rgba(5, 10, 5, .38));
+    pointer-events: none;
+}
+.fcard-plane-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+.fcard:hover .fcard-plane-img { transform: scale(1.045); }
+.fcard-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+    max-width: calc(100% - 30px);
+    padding: 8px 11px;
+    border: 1px solid rgba(172, 227, 54, .32);
+    border-radius: 999px;
+    background: rgba(9, 13, 8, .84);
+    color: #d4f59a;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+}
+.fcard-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 23px;
+}
+.fcard-info h3 {
+    margin: 0 0 7px;
+    color: #263025;
+    font-size: clamp(19px, 1.8vw, 24px);
+    line-height: 1.2;
+    letter-spacing: -.035em;
+}
+.fcard-sub {
+    margin: 0 0 21px;
+    color: #6e941e;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+.fcard-specs {
+    display: grid;
+    gap: 0;
+    margin-top: auto;
+    border-top: 1px solid #e6ebe2;
+}
+.fcard-specs .spec-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0e9;
+}
+.fcard-specs .spec-row:last-child { border-bottom: 0; }
+.fcard-specs .spec-row span:first-child {
+    color: #77816f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+}
+.fcard-specs .spec-row span:last-child {
+    color: #263025;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: right;
+}
+.fcard-detail-btn { width: 100%; }
+@media (max-width: 760px) {
+    .cards { grid-template-columns: 1fr; gap: 20px; }
+    .fcard-visual { height: 235px; }
+    .fcard-info { padding: 20px; }
+}
+
+</style>
+
+    <link rel="stylesheet" href="site-shell.css">
+    <link rel="stylesheet" href="fleet-center.css">
+    <link rel="stylesheet" href="platform-widgets.css">
+
+    
+    
+    
+    
+    <link rel="icon" href="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913?v=20261102-1">
+</head>
+
+
+<body>
+
+
+<!-- ============================================================
+     ACCESSIBILITY
+     ============================================================ -->
+
+<a class="skip-link" href="#main-content">
+    Skip to content
+</a>
+
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+
+<header id="siteHeader">
+    <div class="container nav">
+
+        <a class="brand" href="index.html" aria-label="Echo Air Group home">
+            <img
+                class="brand-logo"
+                src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                alt="Echo Air Group Logo"
+            >
+            <div class="brand-text">
+                ECHO AIR GROUP
+                <small>6L · ECV · CLOVER</small>
+            </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary navigation">
+            <a class="active" href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+        </nav>
+
+        <a class="register" href="join.html">REGISTER</a>
+
+        <button
+            class="menu"
+            id="menuButton"
+            onclick="toggleMenu()"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+        >☰</button>
+
+    </div>
+
+    <div id="mobileNav" class="mobileNav">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+            <a href="join.html">Register</a>
+        </div>
+    </div>
+</header>
+
+
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
+
+<main id="main-content">
+
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+
+<section class="pagehero">
+
+    <div class="container">
+
+        <div class="reveal">
+
+            <span class="pill">
+                Our Aircraft
+            </span>
+
+            <h1>
+                The <span>Fleet.</span>
+            </h1>
+
+            <p>
+                Explore published aircraft types and the registrations
+                recorded in our NewSky airline history.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     FLEET
+     ============================================================ -->
+
+<section class="content-section">
+
+    <div class="container">
+
+        <section class="observed-fleet" aria-labelledby="observedFleetTitle">
+            <div class="observed-fleet-heading">
+                <div>
+                    <span class="fleet-observed-kicker">NEW SKY · IMPORTED FLIGHT HISTORY</span>
+                    <h2 id="observedFleetTitle">Observed aircraft</h2>
+                    <p>Every aircraft registration found in Echo Air Group's NewSky airline flight history, including aircraft flown by pilots without a linked website account.</p>
+                </div>
+                <div id="observedFleetSummary" class="observed-fleet-summary" role="status" aria-live="polite">Loading NewSky aircraft…</div>
+            </div>
+            <div class="observed-fleet-tools">
+                <div>
+                    <label for="observedFleetSearch">Find registration or aircraft type</label>
+                    <input id="observedFleetSearch" type="search" placeholder="e.g. 9H-EAB, A320, Boeing…" autocomplete="off">
+                </div>
+                <div>
+                    <label for="observedFleetActivity">Recent flight activity</label>
+                    <select id="observedFleetActivity">
+                        <option value="all">All observed aircraft</option>
+                        <option value="recent">Flown in the last 30 days</option>
+                        <option value="older">No flight in the last 30 days</option>
+                    </select>
+                </div>
+                <span id="observedFleetResultCount" class="observed-fleet-result-count">Loading records…</span>
+            </div>
+            <div id="observedFleetGrid" class="observed-fleet-grid" aria-live="polite">
+                <div class="observed-fleet-loading">Connecting to the NewSky flight database…</div>
+            </div>
+            <p class="observed-fleet-disclaimer">Data integrity: appearing in this list means an aircraft exists in imported completed-flight history. It does not confirm that the aircraft is currently operating, parked at its last departure airport, or available for a new flight.</p>
+        </section>
+
+        <div class="fleet-reference-heading">
+            <span class="fleet-observed-kicker">AIRCRAFT TYPES</span>
+            <h2>Fleet specifications</h2>
+            <p>Reference specifications for the aircraft types published by Echo Air Group.</p>
+        </div>
+
+        <div class="fleet-tools" aria-label="Fleet filters">
+            <div class="fleet-search-field">
+                <label for="fleetSearch">Find an aircraft</label>
+                <input id="fleetSearch" type="search" placeholder="Search aircraft, engine or range…" autocomplete="off">
+            </div>
+            <div class="fleet-filter-field">
+                <label for="fleetManufacturerFilter">Manufacturer</label>
+                <select id="fleetManufacturerFilter">
+                    <option value="all">All manufacturers</option>
+                    <option value="airbus">Airbus</option>
+                    <option value="boeing">Boeing</option>
+                </select>
+            </div>
+            <div class="fleet-filter-field">
+                <label for="fleetMissionFilter">Flight mission</label>
+                <select id="fleetMissionFilter">
+                    <option value="all">All missions</option>
+                    <option value="short">Short haul</option>
+                    <option value="medium">Medium haul</option>
+                    <option value="long">Long haul</option>
+                    <option value="ultra">Ultra long haul</option>
+                </select>
+            </div>
+            <div class="fleet-result-count" id="fleetResultCount" role="status" aria-live="polite">Showing 13 aircraft</div>
+        </div>
+        <p class="fleet-disclaimer">Published aircraft specifications are indicative and can vary by variant and simulator add-on.</p>
+
+        <div class="cards">
+<article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Medium & Long Haul</div>
+          <img class="fcard-plane-img" src="https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/styles/w1200h675/public/2025-10/Aircraft.Airbus%20Figma%20Images%20V2_A321neo_0.png?h=eb58b4d6&itok=gAu23q7j" alt="Airbus A321neo" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Airbus A321neo</h3>
+          <p class="fcard-sub">Medium & Long Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>4,000 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>220 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.78</span></div>
+              <div class="spec-row"><span>Engines</span><span>LEAP-1A</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Short & Medium Haul</div>
+          <img class="fcard-plane-img" src="https://images.aircharterservice.com/global/aircraft-guide/group-charter/airbus-a320-1.jpg" alt="Airbus A320" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Airbus A320</h3>
+          <p class="fcard-sub">Short & Medium Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>3,300 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>180 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.78</span></div>
+              <div class="spec-row"><span>Engines</span><span>CFM56 / V2500</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Short & Medium Haul</div>
+          <img class="fcard-plane-img" src="https://images.aircharterservice.com/global/aircraft-guide/group-charter/airbus-a319-1.jpg" alt="Airbus A319" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Airbus A319</h3>
+          <p class="fcard-sub">Short & Medium Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>3,700 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>144 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.78</span></div>
+              <div class="spec-row"><span>Engines</span><span>CFM56 / V2500</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Regional & Short Haul</div>
+          <img class="fcard-plane-img" src="https://www.flugzeuginfo.net/acimages/7377bbj_kp.jpg" alt="Boeing 737-700" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Boeing 737-700</h3>
+          <p class="fcard-sub">Regional & Short Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>3,440 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>128 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.79</span></div>
+              <div class="spec-row"><span>Engines</span><span>CFM56-7B</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Short & Medium Haul</div>
+          <img class="fcard-plane-img" src="https://aeroaffaires.fr/wp-content/uploads/2024/05/ascend-airways-boeing-737-800.jpg" alt="Boeing 737-800" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Boeing 737-800</h3>
+          <p class="fcard-sub">Short & Medium Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>2,935 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>174 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.79</span></div>
+              <div class="spec-row"><span>Engines</span><span>CFM56-7B</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Medium Haul</div>
+          <img class="fcard-plane-img" src="https://cf-images.us-east-1.prod.boltdns.net/v1/static/800000612001/dcfb0a2e-49be-40c3-8d69-2438a13ea1db/54874523-f888-40e7-94b3-ffcf9a49a8e7/1920x1080/match/image.jpg" alt="Boeing 737 MAX 8" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Boeing 737 MAX 8</h3>
+          <p class="fcard-sub">Medium Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>3,550 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>178 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.79</span></div>
+              <div class="spec-row"><span>Engines</span><span>LEAP-1B</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Long Haul</div>
+          <img class="fcard-plane-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_787-8_Dreamliner.jpg" alt="Boeing 787-8" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Boeing 787-8</h3>
+          <p class="fcard-sub">Long Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>7,355 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>242 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.85</span></div>
+              <div class="spec-row"><span>Engines</span><span>GEnx-1B / Trent 1000</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Short & Medium Haul</div>
+          <img class="fcard-plane-img" src="https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/styles/w1200h675/public/2025-10/Aircraft.Airbus%20Figma%20Images%20V2_A320neo.png?h=eb58b4d6&itok=m1AYlns4" alt="Airbus A320neo" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Airbus A320neo</h3>
+          <p class="fcard-sub">Short & Medium Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>3,500 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>186 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.78</span></div>
+              <div class="spec-row"><span>Engines</span><span>LEAP-1A</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Long Haul</div>
+          <img class="fcard-plane-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_777-300ER.jpg" alt="Boeing 777-300ER" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Boeing 777-300ER</h3>
+          <p class="fcard-sub">Long Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>7,370 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>396 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.89</span></div>
+              <div class="spec-row"><span>Engines</span><span>GE90-115B</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Ultra Long Haul</div>
+          <img class="fcard-plane-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Airbus_A380-800.jpg" alt="Airbus A380-800" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Airbus A380-800</h3>
+          <p class="fcard-sub">Ultra Long Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>8,000 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>555 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.85</span></div>
+              <div class="spec-row"><span>Engines</span><span>Trent 900 / GP7200</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Long Haul</div>
+          <img class="fcard-plane-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_777-200.jpg" alt="Boeing 777-200" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Boeing 777-200</h3>
+          <p class="fcard-sub">Long Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>5,240 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>314 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.84</span></div>
+              <div class="spec-row"><span>Engines</span><span>GE90 / Trent 800 / PW4000</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Ultra Long Haul</div>
+          <img class="fcard-plane-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Boeing_777-200LR.jpg" alt="Boeing 777-200LR" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Boeing 777-200LR</h3>
+          <p class="fcard-sub">Ultra Long Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>8,555 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>317 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.84</span></div>
+              <div class="spec-row"><span>Engines</span><span>GE90-110B1</span></div>
+          </div>
+      </div>
+  </article>
+
+            <article class="fcard">
+      <div class="fcard-visual">
+          <div class="fcard-badge">Long Haul</div>
+          <img class="fcard-plane-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSq0_OfYatAxrbUJTTgRbHrSvDvDcn8vWbMzmhJGnImA&s=10" alt="Airbus A350-900" loading="lazy">
+      </div>
+      <div class="fcard-info">
+          <h3>Airbus A350-900</h3>
+          <p class="fcard-sub">Long Haul</p>
+          <div class="fcard-specs">
+              <div class="spec-row"><span>Range</span><span>8,100 nm</span></div>
+              <div class="spec-row"><span>Seats</span><span>325 pax</span></div>
+              <div class="spec-row"><span>Cruise</span><span>Mach 0.85</span></div>
+              <div class="spec-row"><span>Engines</span><span>Trent XWB</span></div>
+          </div>
+      </div>
+  </article>
+</div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     FLEET GROWTH
+     ============================================================ -->
+
+<section class="dark-section">
+
+    <div class="container">
+
+        <div class="section-head reveal reveal-left">
+
+            <span class="eyebrow">
+                Fleet Growth
+            </span>
+
+            <h2>
+                More aircraft. <span>More freedom.</span>
+            </h2>
+
+            <p>
+                Aircraft can be added as Echo Air Group expands its network.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="foot-top">
+
+            <div>
+
+                <a class="brand" href="index.html">
+
+                    <img
+                        class="brand-logo"
+                        src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                        alt="Echo Air Group Logo"
+                    >
+
+                    <div class="brand-text">
+                        ECHO AIR GROUP
+                        <small>6L · ECV · CLOVER</small>
+                    </div>
+
+                </a>
+
+                <p style="max-width:450px">
+                    Virtual aviation. Real passion.
+                    A community built for pilots who love
+                    the world of flight simulation.
+                </p>
+
+                <div class="footer-social">
+
+                    <a
+                        href="https://discord.gg/e7ePxYA24"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Discord"
+                    >
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL3851zWBAakGfTIxIoavLpD9xempKolcjVkbw-HmqvrpX_orWo4J7FMgr84kloUD2WyNy33gU7V6uQoLq3_g3esyH0N_u-oEsU5-w8CCR&s=10"
+                            alt="Discord"
+                        >
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@echoairgroup"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="TikTok"
+                    >
+                        <img
+                            src="https://sf-static.tiktokcdn.com/obj/eden-sg/uhtyvueh7nulogpoguhm/tiktok-icon2.png"
+                            alt="TikTok"
+                        >
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="foot-links">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="fleet.html">Fleet</a>
+                <a href="routes.html">Routes</a>
+                <a href="team.html">Team</a>
+                <a href="#news">News</a>
+                <a href="join.html">Join Us</a>
+                <a href="manual.html">Pilot Manual</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+                <a href="booking.html">Book a flight</a>
+                <a href="join.html">Register</a>
+                <a href="#operations">Operations</a>
+                <a href="#faq">FAQ</a>
+
+            </div>
+
+        </div>
+
+        <div class="copy">
+            <span>© 2026 Echo Air Group. Virtual airline.</span>
+            <span>Not affiliated with any real-world airline.</span>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ============================================================
+     BACK TO TOP
+     ============================================================ -->
+
+<button
+    class="back-top"
+    id="backTop"
+    type="button"
+    aria-label="Back to top"
+    title="Back to top"
+>
+    ↑
+</button>
+
+
+<!-- ============================================================
+     EXISTING SITE SCRIPT
+     ============================================================ -->
+
+<script src="script.js"></script>
+
+
+<script>
+
+/* ============================================================
+   HEADER SCROLL EFFECT
+   ============================================================ */
+
+const header = document.getElementById("siteHeader");
+
+function updateHeader() {
+
+    if (!header) {
+        return;
+    }
+
+    if (window.scrollY > 20) {
+
+        header.classList.add("scrolled");
+
+    } else {
+
+        header.classList.remove("scrolled");
+
+    }
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateHeader,
+    { passive: true }
+);
+
+updateHeader();
+
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+
+const mobileNav =
+    document.getElementById("mobileNav");
+
+const menuButton =
+    document.getElementById("menuButton");
+
+
+function toggleMenu() {
+
+    if (!mobileNav) {
+        return;
+    }
+
+    const isOpen =
+        mobileNav.classList.toggle("open");
+
+    document.body.classList.toggle(
+        "menu-open",
+        isOpen
+    );
+
+    if (menuButton) {
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            isOpen ? "true" : "false"
+        );
+
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+        );
+
+        menuButton.textContent =
+            isOpen ? "✕" : "☰";
+
+    }
+
+}
+
+
+/* ============================================================
+   CLOSE MOBILE MENU WHEN CLICKING A LINK
+   ============================================================ */
+
+if (mobileNav) {
+
+    const mobileLinks =
+        mobileNav.querySelectorAll("a");
+
+    mobileLinks.forEach(function(link) {
+
+        link.addEventListener(
+            "click",
+            function() {
+
+                mobileNav.classList.remove("open");
+
+                document.body.classList.remove(
+                    "menu-open"
+                );
+
+                if (menuButton) {
+
+                    menuButton.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    menuButton.setAttribute(
+                        "aria-label",
+                        "Open navigation menu"
+                    );
+
+                    menuButton.textContent = "☰";
+
+                }
+
+            }
+        );
+
+    });
+
+}
+
+
+/* ============================================================
+   CLOSE MOBILE MENU WITH ESCAPE
+   ============================================================ */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            if (
+                mobileNav &&
+                mobileNav.classList.contains("open")
+            ) {
+
+                mobileNav.classList.remove("open");
+
+                document.body.classList.remove(
+                    "menu-open"
+                );
+
+                if (menuButton) {
+
+                    menuButton.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    menuButton.setAttribute(
+                        "aria-label",
+                        "Open navigation menu"
+                    );
+
+                    menuButton.textContent = "☰";
+
+                }
+
+            }
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+
+const revealElements =
+    document.querySelectorAll(
+        ".reveal, .reveal-left, .reveal-right"
+    );
+
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver =
+        new IntersectionObserver(
+            function(entries, observer) {
+
+                entries.forEach(function(entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            "visible"
+                        );
+
+                        observer.unobserve(
+                            entry.target
+                        );
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -50px 0px"
+            }
+        );
+
+
+    revealElements.forEach(
+        function(element) {
+
+            revealObserver.observe(element);
+
+        }
+    );
+
+} else {
+
+    revealElements.forEach(
+        function(element) {
+
+            element.classList.add("visible");
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+
+const backTop =
+    document.getElementById("backTop");
+
+
+function updateBackTop() {
+
+    if (!backTop) {
+        return;
+    }
+
+    if (window.scrollY > 500) {
+
+        backTop.classList.add("visible");
+
+    } else {
+
+        backTop.classList.remove("visible");
+
+    }
+
+}
+
+
+window.addEventListener(
+    "scroll",
+    updateBackTop,
+    { passive: true }
+);
+
+updateBackTop();
+
+
+if (backTop) {
+
+    backTop.addEventListener(
+        "click",
+        function() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   SMOOTH INTERNAL LINKS
+   ============================================================ */
+
+document.querySelectorAll(
+    'a[href^="#"]'
+).forEach(function(link) {
+
+    link.addEventListener(
+        "click",
+        function(event) {
+
+            const targetId =
+                link.getAttribute("href");
+
+            if (
+                !targetId ||
+                targetId === "#"
+            ) {
+                return;
+            }
+
+            const target =
+                document.querySelector(targetId);
+
+            if (!target) {
+                return;
+            }
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+    );
+
+});
+
+
+/* ============================================================
+   PREVENT MOBILE MENU FROM STAYING OPEN AFTER RESIZE
+   ============================================================ */
+
+window.addEventListener(
+    "resize",
+    function() {
+
+        if (
+            window.innerWidth > 1050 &&
+            mobileNav
+        ) {
+
+            mobileNav.classList.remove("open");
+
+            document.body.classList.remove(
+                "menu-open"
+            );
+
+            if (menuButton) {
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuButton.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+                menuButton.textContent = "☰";
+
+            }
+
+        }
+
+    }
+);
+
+</script>
+
+    <script src="site-shell.js?v=20261218-my-echo"></script>
+
+    <script src="site-content.js"></script>
+    <script src="fleet-center.js?v=20261218-my-echo"></script>
+
+</body>
+</html>

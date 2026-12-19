@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="description" content="Get in touch with Echo Air Group for questions about membership, flight operations, partnerships or our flight simulation community.">
+<title>Contact Us — Echo Air Group</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* =========================
+   FIXED HEADER
+========================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+
+    background: rgba(9, 13, 8, .98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        backdrop-filter 0.25s ease;
+}
+
+header.scrolled {
+    background: rgba(9, 13, 8, .80);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+body {
+    padding-top: 80px;
+}
+
+
+/* =========================
+   HEADER LOGO
+========================= */
+
+.header-logo {
+    height: 48px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+
+/* =========================
+   CONTACT PAGE
+========================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-card {
+    background: #ffffff;
+    border: 1px solid #e1e6df;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.contact-card h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.contact-card > p {
+    color: #707970;
+    margin-bottom: 25px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-form label {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #d8ded6;
+    border-radius: 10px;
+    background: #f8faf7;
+    font-family: inherit;
+    font-size: 15px;
+    color: #20251f;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: #9fcb42;
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-submit {
+    border: none;
+    padding: 14px 22px;
+    border-radius: 10px;
+    background: #ace336;
+    color: #17200f;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.contact-submit:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.contact-method {
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e9e3;
+}
+
+.contact-method:last-child {
+    border-bottom: none;
+}
+
+.contact-method h3 {
+    margin: 0 0 6px;
+}
+
+.contact-method p {
+    margin: 0;
+    color: #707970;
+    line-height: 1.6;
+}
+
+.contact-method a {
+    color: #6b9820;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.contact-method a:hover {
+    text-decoration: underline;
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #eef5e7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+
+/* =========================
+   COMPACT FOOTER
+========================= */
+
+footer {
+    background: #090d08;
+    color: white;
+    padding: 30px 0 18px;
+}
+
+footer .foot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* Footer brand */
+
+footer .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: white;
+    margin-bottom: 12px;
+}
+
+footer .brand-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+}
+
+footer .brand-text {
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+footer .brand-text small {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #8f988c;
+}
+
+/* Footer text */
+
+footer p {
+    color: #8f988c;
+    line-height: 1.5;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Footer links */
+
+footer .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px 18px;
+    max-width: 500px;
+}
+
+footer .foot-links a {
+    color: #8f988c;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+footer .foot-links a:hover {
+    color: #ace336;
+}
+
+/* Social buttons */
+
+.footer-social {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.footer-social a {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+    background: #151b13;
+
+    transition: 0.2s ease;
+}
+
+.footer-social a:hover {
+    transform: translateY(-2px);
+    background: #20291d;
+}
+
+.footer-social img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* Copyright */
+
+footer .copy {
+    margin-top: 22px;
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    color: #687066;
+    font-size: 11px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 800px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        padding: 22px;
+    }
+
+    .header-logo {
+        height: 40px;
+    }
+
+    footer {
+        padding: 25px 0 15px;
+    }
+
+    footer .foot-top {
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    footer .foot-links {
+        justify-content: flex-start;
+        max-width: none;
+    }
+
+    footer .copy {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+
+/* =========================
+   VERY SMALL SCREENS
+========================= */
+
+@media (max-width: 500px) {
+
+    body {
+        padding-top: 70px;
+    }
+
+    .header-logo {
+        height: 36px;
+    }
+
+    footer .brand-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+}
+
+</style>
+
+    <link rel="stylesheet" href="site-shell.css">
+
+    
+    
+    
+    
+    <link rel="icon" href="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913?v=20261102-1">
+</head>
+
+
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header id="siteHeader">
+    <div class="container nav">
+
+        <a class="brand" href="index.html" aria-label="Echo Air Group home">
+            <img
+                class="brand-logo"
+                src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                alt="Echo Air Group Logo"
+            >
+            <div class="brand-text">
+                ECHO AIR GROUP
+                <small>6L · ECV · CLOVER</small>
+            </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary navigation">
+            <a class="active" href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+        </nav>
+
+        <a class="register" href="join.html">REGISTER</a>
+
+        <button
+            class="menu"
+            id="menuButton"
+            onclick="toggleMenu()"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+        >☰</button>
+
+    </div>
+
+    <div id="mobileNav" class="mobileNav">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+            <a href="join.html">Register</a>
+        </div>
+    </div>
+</header>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main id="main-content">
+
+
+<!-- HERO -->
+
+<section class="pagehero">
+
+<div class="container">
+
+<span class="pill">
+Get In Touch
+</span>
+
+<h1>
+Contact <span>Us.</span>
+</h1>
+
+<p>
+Have a question about Echo Air Group? We'd love to hear from you.
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- CONTACT -->
+
+<section class="content-section">
+
+<div class="container">
+
+<div class="contact-grid">
+
+
+<!-- CONTACT FORM -->
+
+<div class="contact-card">
+
+<h2>
+Send us a message
+</h2>
+
+<p>
+Fill out the form below and the Echo Air Group team will get back to you.
+</p>
+
+
+<form
+    class="contact-form"
+    action="https://formsubmit.co/echoairgrouptiktok@gmail.com"
+    method="POST"
+>
+
+<input
+    type="hidden"
+    name="_subject"
+    value="New Echo Air Group Contact Message"
+>
+
+<input
+    type="hidden"
+    name="_captcha"
+    value="false"
+>
+
+<input
+    type="hidden"
+    name="_template"
+    value="table"
+>
+
+
+<div>
+
+<label for="name">
+Name *
+</label>
+
+<input
+    type="text"
+    id="name"
+    name="name"
+    placeholder="Your name"
+    required
+>
+
+</div>
+
+
+<div>
+
+<label for="email">
+Email *
+</label>
+
+<input
+    type="email"
+    id="email"
+    name="email"
+    placeholder="your@email.com"
+    required
+>
+
+</div>
+
+
+<div>
+
+<label for="subject">
+Subject *
+</label>
+
+<select
+    id="subject"
+    name="subject"
+    required
+>
+
+<option value="">
+Select a subject
+</option>
+
+<option value="General Question">
+General Question
+</option>
+
+<option value="Pilot Application">
+Pilot Application
+</option>
+
+<option value="Partnership">
+Partnership
+</option>
+
+<option value="Technical Issue">
+Technical Issue
+</option>
+
+<option value="Other">
+Other
+</option>
+
+</select>
+
+</div>
+
+
+<div>
+
+<label for="message">
+Message *
+</label>
+
+<textarea
+    id="message"
+    name="message"
+    placeholder="Write your message here..."
+    required
+></textarea>
+
+</div>
+
+
+<button
+    type="submit"
+    class="contact-submit"
+>
+
+Send Message
+
+</button>
+
+</form>
+
+</div>
+
+
+
+<!-- CONTACT INFORMATION -->
+
+<div class="contact-card">
+
+<h2>
+Contact Information
+</h2>
+
+<p>
+You can also reach the Echo Air Group team through the channels below.
+</p>
+
+
+<div class="contact-method">
+
+<div class="contact-icon">
+✉
+</div>
+
+<h3>
+Email
+</h3>
+
+<p>
+For general questions, partnerships and support.
+</p>
+
+<p style="margin-top:8px">
+
+<a href="mailto:echoairgrouptiktok@gmail.com">
+echoairgrouptiktok@gmail.com
+</a>
+
+</p>
+
+</div>
+
+
+<div class="contact-method">
+
+<div class="contact-icon">
+💬
+</div>
+
+<h3>
+Discord
+</h3>
+
+<p>
+Join our community and speak directly with other Echo Air Group pilots.
+</p>
+
+<p style="margin-top:8px">
+
+<a
+    href="https://discord.gg/YHyw3RwHT"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+Join our Discord ↗
+</a>
+
+</p>
+
+</div>
+
+
+<div class="contact-method">
+
+<div class="contact-icon">
+✈
+</div>
+
+<h3>
+Pilot Applications
+</h3>
+
+<p>
+Interested in flying with Echo Air Group?
+</p>
+
+<p style="margin-top:8px">
+
+<a href="join.html#application">
+Apply to join the airline →
+</a>
+
+</p>
+
+</div>
+
+
+<div class="contact-method">
+
+<div class="contact-icon">
+🕐
+</div>
+
+<h3>
+Response Time
+</h3>
+
+<p>
+We usually respond to messages as soon as possible. Please allow some time for a response depending on the type of request.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- CTA -->
+
+<section class="dark-section">
+
+<div class="container">
+
+<div class="section-head">
+
+<span class="eyebrow">
+Echo Air Group
+</span>
+
+<h2>
+Ready to <span>fly with us?</span>
+</h2>
+
+<p>
+Join the Echo Air Group community and take to the skies with fellow flight simulation enthusiasts.
+</p>
+
+<a
+    href="join.html#application"
+    class="register"
+    style="display:inline-block;margin-top:20px;"
+>
+
+JOIN ECHO AIR GROUP
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =========================
+     COMPACT FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="foot-top">
+
+            <div>
+
+                <a class="brand" href="index.html">
+
+                    <img
+                        class="brand-logo"
+                        src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                        alt="Echo Air Group Logo"
+                    >
+
+                    <div class="brand-text">
+                        ECHO AIR GROUP
+                        <small>6L · ECV · CLOVER</small>
+                    </div>
+
+                </a>
+
+                <p style="max-width:450px">
+                    Virtual aviation. Real passion.
+                    A community built for pilots who love
+                    the world of flight simulation.
+                </p>
+
+                <div class="footer-social">
+
+                    <a
+                        href="https://discord.gg/e7ePxYA24"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Discord"
+                    >
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL3851zWBAakGfTIxIoavLpD9xempKolcjVkbw-HmqvrpX_orWo4J7FMgr84kloUD2WyNy33gU7V6uQoLq3_g3esyH0N_u-oEsU5-w8CCR&s=10"
+                            alt="Discord"
+                        >
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@echoairgroup"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="TikTok"
+                    >
+                        <img
+                            src="https://sf-static.tiktokcdn.com/obj/eden-sg/uhtyvueh7nulogpoguhm/tiktok-icon2.png"
+                            alt="TikTok"
+                        >
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="foot-links">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="fleet.html">Fleet</a>
+                <a href="routes.html">Routes</a>
+                <a href="team.html">Team</a>
+                <a href="#news">News</a>
+                <a href="join.html">Join Us</a>
+                <a href="manual.html">Pilot Manual</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+                <a href="booking.html">Book a flight</a>
+                <a href="join.html">Register</a>
+                <a href="#operations">Operations</a>
+                <a href="#faq">FAQ</a>
+
+            </div>
+
+        </div>
+
+        <div class="copy">
+            <span>© 2026 Echo Air Group. Virtual airline.</span>
+            <span>Not affiliated with any real-world airline.</span>
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================
+     SCRIPTS
+========================= -->
+
+<script src="script.js"></script>
+
+<script>
+
+/* HEADER SCROLL EFFECT */
+
+const header = document.getElementById("siteHeader");
+
+function updateHeader() {
+
+    if (window.scrollY > 20) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+
+}
+
+window.addEventListener("scroll", updateHeader);
+
+updateHeader();
+
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+    const mobileNav = document.getElementById("mobileNav");
+
+    if (mobileNav) {
+        mobileNav.classList.toggle("open");
+    }
+
+}
+
+</script>
+
+
+    <script src="site-shell.js?v=20261218-my-echo"></script>
+
+    <script src="site-content.js"></script>
+
+</body>
+</html>

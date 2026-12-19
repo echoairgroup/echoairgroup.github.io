@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d08">
+    <meta name="description" content="Private website content management for Echo Air Group.">
+    <title>Website Admin — Echo Air Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site-shell.css">
+    <link rel="stylesheet" href="admin-panel.css">
+    <link rel="stylesheet" href="platform-admin.css">
+    <link rel="stylesheet" href="livery-admin.css?v=20261205-delete-feedback">
+    
+    
+    
+    
+    <link rel="icon" href="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913?v=20261102-1">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="siteHeader">
+    <div class="container nav">
+
+        <a class="brand" href="index.html" aria-label="Echo Air Group home">
+            <img
+                class="brand-logo"
+                src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                alt="Echo Air Group Logo"
+            >
+            <div class="brand-text">
+                ECHO AIR GROUP
+                <small>6L · ECV · CLOVER</small>
+            </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary navigation">
+            <a class="active" href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+        </nav>
+
+        <a class="register" href="join.html">REGISTER</a>
+
+        <button
+            class="menu"
+            id="menuButton"
+            onclick="toggleMenu()"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+        >☰</button>
+
+    </div>
+
+    <div id="mobileNav" class="mobileNav">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+            <a href="join.html">Register</a>
+        </div>
+    </div>
+</header>
+
+<main id="main-content" class="admin-main">
+    <div class="admin-container">
+        <div class="admin-heading">
+            <div>
+                <span class="admin-eyebrow">Private management area</span>
+                <h1>Website admin</h1>
+                <p>Manage the content visitors see across Echo Air Group, upload pictures, and update your Discord invite without editing the HTML by hand.</p>
+            </div>
+            <a class="admin-button secondary" href="index.html">← Back to website</a>
+        </div>
+
+        <section id="adminLogin" class="admin-panel admin-login-wrap">
+            <h2>Sign in to continue</h2>
+            <p class="admin-muted">Each administrator signs in with their own Echo Air Group account. The backend allowlist can contain multiple usernames, separated by commas in ADMIN_USERNAMES; accounts not on that list cannot make changes.</p>
+            <form id="loginForm" class="admin-form">
+                <div class="admin-field">
+                    <label for="loginUsername">Username</label>
+                    <input id="loginUsername" name="username" autocomplete="username" required>
+                </div>
+                <div class="admin-field">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <div id="loginStatus" class="admin-status" role="status" aria-live="polite"></div>
+                <button id="loginButton" class="admin-button primary" type="submit">Sign in securely</button>
+            </form>
+            <p class="admin-help" style="margin-top:16px">Configure <code>ADMIN_USERNAMES</code> in the API environment with the allowed Echo usernames, separated by commas (for example <code>pilotone,pilottwo</code>). Each person keeps their own password and account; the website does not share an admin password.</p>
+        </section>
+
+        <section id="adminDashboard" class="admin-dashboard" hidden>
+            <div class="admin-panel admin-topbar">
+                <div>
+                    <div class="admin-user">Signed in as <strong id="adminUsername">Admin</strong></div>
+                    <p class="admin-muted" style="margin:5px 0 0">Your changes are saved in the website database.</p>
+                </div>
+                <button id="logoutButton" class="admin-button secondary" type="button">Sign out</button>
+            </div>
+
+            <section id="platformOverview" class="admin-panel" aria-label="Echo Air Group platform overview"></section>
+
+            <div class="admin-stats" aria-label="Website content totals">
+                <div class="admin-stat"><span>Total items</span><strong id="statTotal">0</strong></div>
+                <div class="admin-stat"><span>Published</span><strong id="statPublished">0</strong></div>
+                <div class="admin-stat"><span>Drafts</span><strong id="statDrafts">0</strong></div>
+            </div>
+
+            <nav class="admin-tabs" aria-label="Admin sections">
+                <button class="admin-tab active" type="button" data-admin-tab="overview">Overview</button>
+                <button class="admin-tab" type="button" data-admin-tab="add">Add item</button>
+                <button class="admin-tab" type="button" data-admin-tab="manage">Manage items</button>
+                <button class="admin-tab" type="button" data-admin-tab="applications">Applications <span id="applicationTabCount" class="admin-tab-count">0</span></button>
+                <button class="admin-tab" type="button" data-admin-tab="settings">Discord settings</button>
+                <button class="admin-tab" type="button" data-admin-tab="import">Import JSON</button>
+                <button class="admin-tab" type="button" data-admin-tab="operations">Pilot activity</button>
+                <button class="admin-tab" type="button" data-admin-tab="routes">Route network</button>
+                <button class="admin-tab" type="button" data-admin-tab="fleet">Fleet intelligence</button>
+                <button class="admin-tab" type="button" data-admin-tab="liveries">Livery library</button>
+                <button class="admin-tab" type="button" data-admin-tab="system">System monitoring</button>
+                <button class="admin-tab" type="button" data-admin-tab="roles">Admin roles</button>
+                <button class="admin-tab" type="button" data-admin-tab="audit">Audit log</button>
+                <button class="admin-tab" type="button" data-admin-tab="notifications">Notifications</button>
+                <button class="admin-tab" type="button" data-admin-tab="privacy">Privacy &amp; cookies</button>
+                <button class="admin-tab" type="button" data-admin-tab="academy">Aviation Academy</button>
+            </nav>
+
+            <section class="admin-view" data-admin-view="overview">
+                <div class="admin-view-header">
+                    <div>
+                        <h2>Welcome to your content desk</h2>
+                        <p>Add news, announcements, aircraft highlights, routes, team posts and more. Published items appear automatically on the page you choose.</p>
+                    </div>
+                    <button id="newItemButton" class="admin-button primary" type="button">＋ Add an item</button>
+                </div>
+                <div class="admin-inline-note">
+                    Pictures uploaded here are stored with the content in the website database. You can save an item as a draft first, then publish it later. Changes may take a moment to show on pages already open in a visitor’s browser.
+                </div>
+                <div class="admin-actions" style="margin-top:22px">
+                    <button class="admin-button secondary" type="button" data-admin-tab="manage">Browse existing items</button>
+                    <button class="admin-button secondary" type="button" data-admin-tab="settings">Update Discord invite</button>
+                    <a class="admin-button secondary" href="operations-center.html">Open Operations Center</a>
+                    <a class="admin-button secondary" href="community.html">Manage Community Events</a>
+                </div>
+            </section>
+
+            <section class="admin-view" data-admin-view="add" hidden>
+                <div class="admin-view-header">
+                    <div>
+                        <h2 id="itemFormTitle">Add a website item</h2>
+                        <p>Choose a page, add the text and optional picture, then publish or save as a draft.</p>
+                    </div>
+                </div>
+                <form id="itemForm" class="admin-form">
+                    <div class="admin-fields">
+                        <div class="admin-field">
+                            <label for="itemTitle">Title *</label>
+                            <input id="itemTitle" name="title" maxlength="120" required placeholder="e.g. New aircraft added to the fleet">
+                        </div>
+                        <div class="admin-field">
+                            <label for="itemCategory">Category</label>
+                            <select id="itemCategory" name="category">
+                                <option value="announcement">Announcement</option>
+                                <option value="news">News</option>
+                                <option value="aircraft">Aircraft</option>
+                                <option value="route">Route</option>
+                                <option value="team">Team</option>
+                                <option value="gallery">Gallery</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="admin-field">
+                            <label for="itemTargetPage">Display on</label>
+                            <select id="itemTargetPage" name="targetPage">
+                                <option value="all">All website pages</option>
+                                <option value="index.html">Home</option>
+                                <option value="about.html">About</option>
+                                <option value="fleet.html">Fleet</option>
+                                <option value="routes.html">Routes</option>
+                                <option value="team.html">Team</option>
+                                <option value="join.html">Join Us</option>
+                                <option value="manual.html">Pilot Manual</option>
+                                <option value="contact.html">Contact Us</option>
+                                <option value="booking.html">Book a flight</option>
+                                <option value="operations-center.html">Operations Center</option>
+                                <option value="community.html">Community</option>
+                                <option value="ranking.html">Pilot Dashboard</option>
+                                <option value="pilot.html">Pilot ranking</option>
+                                <option value="manager.html">Manager application</option>
+                                <option value="server.html">Server</option>
+                                <option value="legal.html">Legal notice</option>
+                                <option value="privacy.html">Privacy policy</option>
+                            </select>
+                            <span class="admin-help" id="targetPageHelp">Choose where this item should appear.</span>
+                        </div>
+                        <div class="admin-field">
+                            <label for="itemLinkUrl">Optional link</label>
+                            <input id="itemLinkUrl" name="linkUrl" type="text" placeholder="https://example.com or routes.html">
+                        </div>
+                        <div class="admin-field full">
+                            <label for="itemDescription">Description</label>
+                            <textarea id="itemDescription" name="description" maxlength="2500" placeholder="Write the text you want visitors to see…"></textarea>
+                        </div>
+                        <div class="admin-field">
+                            <label for="itemImageFile">Upload picture</label>
+                            <input id="itemImageFile" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+                            <span class="admin-help">JPG, PNG or WebP. Maximum 2 MB per picture.</span>
+                        </div>
+                        <div class="admin-field">
+                            <label for="itemImageUrl">Or use an image URL</label>
+                            <input id="itemImageUrl" name="imageUrl" type="url" placeholder="https://example.com/image.webp">
+                            <span class="admin-help">Leave blank when uploading a file.</span>
+                        </div>
+                        <div class="admin-field full">
+                            <img id="itemImagePreview" class="admin-preview" alt="Selected picture preview">
+                        </div>
+                    </div>
+                    <label class="admin-check" for="itemPublished">
+                        <input id="itemPublished" type="checkbox" checked>
+                        <span>Publish this item immediately. Untick to save it as a draft.</span>
+                    </label>
+                    <label class="admin-check" for="removeItemImage">
+                        <input id="removeItemImage" type="checkbox">
+                        <span>Remove the current picture when saving (only relevant when editing).</span>
+                    </label>
+                    <div id="itemStatus" class="admin-status" role="status" aria-live="polite"></div>
+                    <div class="admin-actions">
+                        <button id="itemSaveButton" class="admin-button primary" type="submit">Publish item</button>
+                        <button id="itemCancelButton" class="admin-button secondary" type="button">Cancel edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="admin-view" data-admin-view="manage" hidden>
+                <div class="admin-view-header">
+                    <div>
+                        <h2>Manage website items</h2>
+                        <p>Edit existing content, publish drafts, or remove items from the site.</p>
+                    </div>
+                    <button class="admin-button primary" type="button" data-admin-tab="add">＋ Add item</button>
+                </div>
+                <div id="manageStatus" class="admin-status" role="status" aria-live="polite"></div>
+                <div id="adminItemList" class="admin-item-list" style="margin-top:15px"></div>
+            </section>
+
+            <section class="admin-view" data-admin-view="applications" hidden>
+                <div class="admin-view-header">
+                    <div>
+                        <h2>Applications inbox</h2>
+                        <p>Review pilot and management applications, keep private notes, update each decision and export your applicant list. New applications are delivered by Forminit and copied into this private inbox.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button id="refreshApplicationsButton" class="admin-button secondary" type="button">Refresh</button>
+                        <button id="exportApplicationsButton" class="admin-button primary" type="button">Export CSV</button>
+                    </div>
+                </div>
+
+                <div class="application-stats">
+                    <div class="application-stat"><span>Total</span><strong id="applicationTotal">0</strong></div>
+                    <div class="application-stat"><span>New</span><strong id="applicationNew">0</strong></div>
+                    <div class="application-stat"><span>In progress</span><strong id="applicationInProgress">0</strong></div>
+                    <div class="application-stat"><span>Accepted</span><strong id="applicationAccepted">0</strong></div>
+                </div>
+
+                <div class="application-filters">
+                    <div class="admin-field">
+                        <label for="applicationSearch">Search applicants</label>
+                        <input id="applicationSearch" type="search" placeholder="Name, email, Discord or answer…">
+                    </div>
+                    <div class="admin-field">
+                        <label for="applicationTypeFilter">Application type</label>
+                        <select id="applicationTypeFilter">
+                            <option value="all">All applications</option>
+                            <option value="pilot">Pilot applications</option>
+                            <option value="manager">Manager applications</option>
+                        </select>
+                    </div>
+                    <div class="admin-field">
+                        <label for="applicationStatusFilter">Status</label>
+                        <select id="applicationStatusFilter">
+                            <option value="all">All statuses</option>
+                            <option value="new">New</option>
+                            <option value="reviewing">In review</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="applicationsStatus" class="admin-status" role="status" aria-live="polite"></div>
+                <div id="adminApplicationList" class="admin-application-list" style="margin-top:15px">
+                    <div class="admin-empty">Loading applications…</div>
+                </div>
+                <p class="admin-help application-privacy-note">Applications include personal information. Keep this page restricted to authorized administrators. Earlier FormSubmit emails are not imported automatically; new Forminit submissions are stored here when the API is available.</p>
+            </section>
+
+            <section class="admin-view" data-admin-view="privacy" hidden>
+                <div class="admin-view-header">
+                    <div>
+                        <h2>Privacy &amp; cookie preferences</h2>
+                        <p>Review the latest cookie choices saved by visitors. Account names are shown only when the visitor submitted their choice while signed in. Visitors who were not signed in are shown with a random browser reference.</p>
+                    </div>
+                    <button id="refreshCookieConsentButton" class="admin-button secondary" type="button">Refresh records</button>
+                </div>
+                <div class="admin-stats cookie-consent-stats" aria-label="Cookie consent totals">
+                    <div class="admin-stat"><span>Recorded preferences</span><strong id="cookieConsentTotal">0</strong></div>
+                    <div class="admin-stat"><span>Accepted all</span><strong id="cookieConsentAccepted">0</strong></div>
+                    <div class="admin-stat"><span>Rejected optional</span><strong id="cookieConsentRejected">0</strong></div>
+                    <div class="admin-stat"><span>Custom choices</span><strong id="cookieConsentCustom">0</strong></div>
+                </div>
+                <div id="cookieConsentStatus" class="admin-status" role="status" aria-live="polite"></div>
+                <div id="cookieConsentList" class="cookie-consent-list">
+                    <div class="admin-empty">Open this section to load cookie preferences.</div>
+                </div>
+                <p class="admin-help">The report stores one current preference per browser reference, not an event history. No IP address or device fingerprint is collected for this report. Inactive records are removed after 24 months.</p>
+            </section>
+
+            <section class="admin-view" data-admin-view="settings" hidden>
+                <div class="admin-view-header">
+                    <div>
+                        <h2>Discord invite</h2>
+                        <p>Change the invite in one place. The footer, social links and supported QR code on the website will use this address.</p>
+                    </div>
+                </div>
+                <form id="discordSettingsForm" class="admin-form">
+                    <div class="admin-field">
+                        <label for="discordInvite">Discord invite URL</label>
+                        <input id="discordInvite" name="discordInvite" type="url" required placeholder="https://discord.gg/your-invite">
+                        <span class="admin-help">Use an HTTPS invite from discord.gg or discord.com/invite.</span>
+                    </div>
+                    <div id="settingsStatus" class="admin-status" role="status" aria-live="polite"></div>
+                    <div class="admin-actions">
+                        <button id="saveSettingsButton" class="admin-button primary" type="submit">Save Discord invite</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="admin-view" data-admin-view="import" hidden>
+                <div class="admin-view-header">
+                    <div>
+                        <h2>Import items from JSON</h2>
+                        <p>Import up to 50 items at once. Use image URLs for bulk imports; upload local pictures from Add item.</p>
+                    </div>
+                </div>
+                <form id="importForm" class="admin-form">
+                    <div class="admin-field">
+                        <label for="importFile">JSON file</label>
+                        <input id="importFile" type="file" accept=".json,application/json" required>
+                    </div>
+                    <div class="admin-inline-note">The file can contain an array of items or an object with an <code>items</code> array. Each item can use <code>title</code>, <code>description</code>, <code>category</code>, <code>targetPage</code>, <code>linkUrl</code>, <code>imageUrl</code> and <code>published</code>.</div>
+                    <pre class="admin-json-sample">{
+  "items": [
+    {
+      "title": "New route announced",
+      "description": "We have added a new route to our network.",
+      "category": "route",
+      "targetPage": "routes.html",
+      "linkUrl": "routes.html",
+      "imageUrl": "https://example.com/route.webp",
+      "published": true
+    }
+  ]
+}</pre>
+                    <div id="importStatus" class="admin-status" role="status" aria-live="polite"></div>
+                    <div class="admin-actions">
+                        <button id="importButton" class="admin-button primary" type="submit">Import items</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="admin-view" data-admin-view="operations" hidden>
+                <div class="admin-view-header"><div><h2>Pilot activity & attendance</h2><p>Automatically matched to each Echo pilot through their linked NewSky account. Activity is based on completed flights in the last 30 days.</p></div><button class="admin-button secondary" type="button" data-platform-refresh="operations">Refresh</button></div>
+                <div id="platformOperations"><div class="admin-empty">Loading pilot activity…</div></div>
+            </section>
+
+            <section class="admin-view" data-admin-view="routes" hidden>
+                <div class="admin-view-header"><div><h2>Route network management</h2><p>Routes are added automatically when NewSky flight history contains a completed flight. Archive a route to move it out of the public active list; the flight records remain in the database. Restore it whenever it becomes part of the network again.</p></div><button class="admin-button secondary" type="button" data-platform-refresh="routes">Refresh</button></div>
+                <div class="admin-inline-note">This catalogue is based on actual recorded Echo flights, not NewSky's planned schedules. Archived routes remain visible on the public Routes page under the Archived filter.</div>
+                <div id="platformRoutes"><div class="admin-empty">Loading route network…</div></div>
+            </section>
+
+            <section class="admin-view" data-admin-view="fleet" hidden>
+                <div class="admin-view-header"><div><h2>Fleet intelligence</h2><p>Aircraft observed in NewSky flight history, including registrations, activity and inferred home bases.</p></div><button class="admin-button secondary" type="button" data-platform-refresh="fleet">Refresh</button></div>
+                <div id="platformFleet"><div class="admin-empty">Loading fleet data…</div></div>
+            </section>
+
+            <section class="admin-view" data-admin-view="system" hidden>
+                <div class="admin-view-header"><div><h2>System monitoring</h2><p>Live backend, database, Discord and NewSky synchronization health.</p></div><button class="admin-button secondary" type="button" data-platform-refresh="system">Refresh</button></div>
+                <div id="platformSystem"><div class="admin-empty">Checking platform health…</div></div>
+            </section>
+
+            <section class="admin-view" data-admin-view="roles" hidden>
+                <div class="admin-view-header"><div><h2>Administrator access</h2><p>Assign separate admin roles to existing Echo pilot accounts. Each administrator uses their own Pilot Dashboard login.</p></div></div>
+                <form id="platformRoleForm" class="platform-admin-form">
+                    <div><label for="platformRoleUsername">Existing Echo username</label><input id="platformRoleUsername" required autocomplete="off" placeholder="pilotusername"></div>
+                    <div><label for="platformNewRole">Administrator role</label><select id="platformNewRole" required><option value="">Choose role</option></select></div>
+                    <div class="full"><div id="platformRoleStatus" class="admin-status" role="status" aria-live="polite"></div><button class="admin-button primary" type="submit">Assign administrator role</button></div>
+                </form>
+                <div id="platformRoles"><div class="admin-empty">Loading admin access…</div></div>
+            </section>
+
+            <section class="admin-view" data-admin-view="audit" hidden>
+                <div class="admin-view-header"><div><h2>Administrator activity log</h2><p>Successful admin actions are recorded with the acting account, route, target and timestamp. Form contents and passwords are not copied into the log.</p></div><button class="admin-button secondary" type="button" data-platform-refresh="audit">Refresh</button></div>
+                <div id="platformAudit"><div class="admin-empty">Loading audit history…</div></div>
+            </section>
+
+            <section class="admin-view" data-admin-view="notifications" hidden>
+                <div class="admin-view-header"><div><h2>Platform notifications</h2><p>Create operational notices for the admin team. Notices are stored in Neon and can be reviewed here.</p></div></div>
+                <form id="platformNotificationForm" class="platform-admin-form">
+                    <div><label for="platformNotificationTitle">Title</label><input id="platformNotificationTitle" maxlength="120" required></div>
+                    <div><label for="platformNotificationLevel">Priority</label><select id="platformNotificationLevel"><option value="info">Information</option><option value="success">Success</option><option value="warning">Warning</option><option value="critical">Critical</option></select></div>
+                    <div class="full"><label for="platformNotificationMessage">Message</label><textarea id="platformNotificationMessage" maxlength="2000" required></textarea></div>
+                    <div class="full"><div id="platformNotificationStatus" class="admin-status" role="status" aria-live="polite"></div><button class="admin-button primary" type="submit">Publish notification</button></div>
+                </form>
+                <div id="platformNotifications"><div class="admin-empty">Loading notifications…</div></div>
+            </section>
+
+            <section class="admin-view" data-admin-view="academy" hidden>
+                <div class="admin-view-header"><div><h2>Aviation Academy management</h2><p>Publish, hide and create real courses, lessons and graded quizzes. Learner progress and certificates are stored against existing Echo pilot accounts.</p></div><button class="admin-button secondary" type="button" data-platform-refresh="academy">Refresh</button></div>
+                <div id="platformAcademy"><div class="admin-empty">Loading courses…</div></div>
+                <div class="admin-panel" style="margin-top:18px">
+                    <h3>Create a course</h3>
+                    <p class="admin-help">Provide a JSON object with slug, title, description, lessons[] and quiz{title,passPercent,questions[]}. Each question needs prompt, options[], correctOption (zero-based index) and optional explanation.</p>
+                    <form id="platformCourseForm">
+                        <div class="admin-field"><label for="platformCourseJson">Course JSON</label><textarea id="platformCourseJson" rows="14" style="width:100%;font-family:monospace" required placeholder='{"slug":"new-course","title":"New course","description":"Course overview","lessons":[{"title":"Lesson 1","body":"Lesson content","minutes":10}],"quiz":{"title":"Knowledge check","passPercent":75,"questions":[{"prompt":"Question?","options":["A","B"],"correctOption":0,"explanation":"Why A is correct."}]}}'></textarea></div>
+                        <div id="platformCourseStatus" class="admin-status" role="status" aria-live="polite"></div>
+                        <button class="admin-button primary" type="submit">Create Academy course</button>
+                    </form>
+                </div>
+            </section>
+            <section class="admin-view livery-admin-view" data-admin-view="liveries" hidden>
+                <div class="admin-view-header">
+                    <div><h2>Echo Air Group livery library</h2><p>Create aircraft blocks and manage livery downloads for MSFS 2020, MSFS 2024 and X-Plane. Large files are added through GitHub's own release uploader, so they never pass through Render.</p></div>
+                    <button class="admin-button secondary" id="liveryRefreshButton" type="button">Refresh library</button>
+                </div>
+                <div class="livery-admin-storage">
+                    <div class="livery-admin-storage-top">
+                        <div><strong id="liveryStorageTitle">Checking file storage…</strong><span id="liveryStorageDetail">Storage usage will appear here.</span></div>
+                        <span class="livery-storage-pill" id="liveryStorageState">Checking</span>
+                    </div>
+                    <div class="livery-storage-track"><span id="liveryStorageBar"></span></div>
+                </div>
+                <div class="livery-admin-setup" id="liveryStorageSetup">
+                    <h3>Connect GitHub Releases</h3>
+                    <p>Create a <strong>fine-grained personal access token</strong> for this repository only. Choose <strong>Contents: Read and write</strong>, and set an expiry date. The token stays in this page's memory, is sent directly from your browser to GitHub, and is never stored by the EAG API.</p>
+                    <div class="admin-field full" id="liveryGithubTokenField">
+                        <label for="liveryGithubToken">Fine-grained GitHub token</label>
+                        <input id="liveryGithubToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-describedby="liveryGithubHelp">
+                    </div>
+                    <div class="admin-actions">
+                        <button class="admin-button primary" id="liveryGithubConnect" type="button">Connect GitHub</button>
+                        <button class="admin-button secondary" id="liveryGithubDisconnect" type="button" hidden>Disconnect</button>
+                        <a class="admin-button secondary" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create token ↗</a>
+                    </div>
+                    <p class="admin-help" id="liveryGithubHelp">When creating the token, select only <code>echoairgroup/Echo-Air-Group</code> under repository access and grant <strong>Contents: Read and write</strong>. Do not paste the token into chat or commit it to the repository. The token is cleared when you close or reload this admin page, so you will reconnect next time.</p>
+                    <div id="liveryGithubStatus" class="admin-status" role="status" aria-live="polite"></div>
+                    <p class="admin-help">GitHub Releases has no total release-size or download-bandwidth quota listed, but each individual file must be smaller than 2 GiB. Releases are public so visitors can download the liveries without signing in.</p>
+                </div>
+                <div class="livery-admin-columns">
+                    <section class="admin-panel livery-admin-form-panel">
+                        <h3 id="liveryAircraftFormTitle">Add an aircraft block</h3>
+                        <p class="admin-help">Each block appears as a group on the public Liveries page. You can add several simulator variants to the same aircraft.</p>
+                        <form id="liveryAircraftForm" class="admin-form">
+                            <input id="liveryAircraftId" type="hidden">
+                            <div class="admin-fields">
+                                <div class="admin-field"><label for="liveryAircraftName">Aircraft name *</label><input id="liveryAircraftName" maxlength="120" required placeholder="Airbus A320neo"></div>
+                                <div class="admin-field"><label for="liveryAircraftManufacturer">Manufacturer</label><input id="liveryAircraftManufacturer" maxlength="60" placeholder="Airbus"></div>
+                                <div class="admin-field full"><label for="liveryAircraftAddon">Aircraft add-on / developer</label><input id="liveryAircraftAddon" maxlength="120" placeholder="Fenix, iniBuilds, ToLiss…"></div>
+                                <div class="admin-field full"><label for="liveryAircraftImage">Aircraft image URL (optional)</label><input id="liveryAircraftImage" type="url" maxlength="500" placeholder="https://…"></div>
+                                <div class="admin-field"><label for="liveryAircraftSort">Display order</label><input id="liveryAircraftSort" type="number" step="1" value="0"></div>
+                                <div class="admin-field full"><label for="liveryAircraftDescription">Description</label><textarea id="liveryAircraftDescription" maxlength="1000" rows="3" placeholder="Aircraft notes or compatibility details…"></textarea></div>
+                            </div>
+                            <label class="admin-check"><input id="liveryAircraftPublished" type="checkbox" checked> Publish this aircraft block on the public page</label>
+                            <div id="liveryAircraftStatus" class="admin-status" role="status" aria-live="polite"></div>
+                            <div class="admin-actions"><button class="admin-button primary" id="liveryAircraftSaveButton" type="submit">Add aircraft block</button><button class="admin-button secondary" id="liveryAircraftCancelEdit" type="button" hidden>Cancel edit</button></div>
+                        </form>
+                    </section>
+                    <section class="admin-panel livery-admin-form-panel">
+                        <h3>Add livery files to the library</h3>
+                        <p class="admin-help">For a complete MSFS livery, first compress the entire package folder into one ZIP (including manifest.json, layout.json and SimObjects). Select that ZIP below. Uploading a folder directly does not preserve its directory structure and can skip required configuration files.</p>
+                        <form id="liveryUploadForm" class="admin-form">
+                            <div class="admin-field"><label for="liveryUploadAircraft">Aircraft block *</label><select id="liveryUploadAircraft" required><option value="">Create an aircraft block first</option></select></div>
+                            <div class="admin-field"><label for="liveryUploadSimulator">Simulator *</label><select id="liveryUploadSimulator" required><option value="msfs2020">Microsoft Flight Simulator 2020</option><option value="msfs2024">Microsoft Flight Simulator 2024</option><option value="xplane">X-Plane</option></select></div>
+                            <div class="admin-field"><label for="liveryUploadFiles">Choose livery ZIP / supported files</label><input id="liveryUploadFiles" type="file" multiple accept=".zip,.7z,.rar,.ptp,.tar,.tgz,.gz,.livery,.acf,.dds,.png,.jpg,.jpeg"></div>
+                            <div class="admin-field"><label for="liveryUploadFolder">Folder selection (not suitable for full MSFS packages)</label><input id="liveryUploadFolder" type="file" webkitdirectory multiple><span class="admin-help">Use this only to inspect a folder. The upload is disabled while a folder is selected; create a ZIP of the complete package instead.</span></div>
+                            <div class="admin-fields">
+                                <div class="admin-field"><label for="liveryUploadDisplayName">Livery name (single file only)</label><input id="liveryUploadDisplayName" maxlength="120" placeholder="Leave empty to use filename"></div>
+                                <div class="admin-field"><label for="liveryUploadRegistration">Registration (single file only)</label><input id="liveryUploadRegistration" maxlength="40" placeholder="e.g. 9H-ABC"></div>
+                            </div>
+                            <div class="livery-upload-queue" id="liveryUploadQueue">No files selected.</div>
+                            <div class="livery-upload-progress"><span id="liveryUploadProgressBar"></span></div>
+                            <div id="liveryUploadStatus" class="admin-status" role="status" aria-live="polite"></div>
+                            <button class="admin-button primary" id="liveryUploadButton" type="submit">Prepare GitHub release</button>
+                            <a class="admin-button secondary" id="liveryGithubReleaseLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open GitHub release to add files ↗</a>
+                            <button class="admin-button secondary" id="liveryGithubSync" type="button" disabled>Import uploaded files</button>
+                            <p class="admin-help">Workflow: prepare a release here, upload the selected ZIP on GitHub, then return and choose “Import uploaded files”. GitHub upload progress is shown on GitHub; the bar above tracks only the import into this library.</p>
+                            <div class="livery-existing-release">
+                                <h4>Import from any GitHub release</h4>
+                                <p class="admin-help">Load every release in this repository at once. Uploaded files are grouped by release name and tag, so you can choose a ZIP from 9H-LGA, 9H-LGB, 9H-LGC or any other release. Keep the aircraft and simulator selected above.</p>
+                                <div class="admin-field full">
+                                    <label for="liveryExistingReleaseAsset">Release asset · all releases</label>
+                                    <select id="liveryExistingReleaseAsset" disabled><option value="">Load all releases first</option></select>
+                                </div>
+                                <div class="admin-actions">
+                                    <button class="admin-button secondary" id="liveryExistingReleaseLoad" type="button">Load all release assets</button>
+                                    <button class="admin-button primary" id="liveryExistingReleaseImport" type="button" disabled>Import selected asset</button>
+                                </div>
+                                <div id="liveryExistingReleaseStatus" class="admin-status" role="status" aria-live="polite"></div>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+                <section class="admin-panel livery-admin-manage">
+                    <div class="admin-view-header"><div><h3>Aircraft blocks</h3><p>Edit aircraft details or remove an empty block. Remove its livery files first before deleting an aircraft.</p></div></div>
+                    <div id="liveryAircraftAdminList" class="livery-admin-aircraft-list"><div class="admin-empty">Loading aircraft…</div></div>
+                </section>
+                <section class="admin-panel livery-admin-manage">
+                    <div class="admin-view-header"><div><h3>Uploaded livery files</h3><p>Use <strong>Edit</strong> to correct a livery name or registration without uploading again. Use <strong>Delete file</strong> to remove the GitHub Release asset and its library entry. Deleting requires an active GitHub connection.</p></div><span id="liveryFileAdminCount" class="livery-storage-pill">0 files</span></div>
+                    <form id="liveryEditForm" class="livery-edit-form" hidden>
+                        <input id="liveryEditId" type="hidden">
+                        <div class="admin-fields">
+                            <div class="admin-field"><label for="liveryEditName">Livery name</label><input id="liveryEditName" maxlength="120" required></div>
+                            <div class="admin-field"><label for="liveryEditRegistration">Registration</label><input id="liveryEditRegistration" maxlength="40"></div>
+                            <div class="admin-field"><label for="liveryEditSimulator">Simulator</label><select id="liveryEditSimulator"><option value="msfs2020">MSFS 2020</option><option value="msfs2024">MSFS 2024</option><option value="xplane">X-Plane</option></select></div>
+                            <div class="admin-field"><label for="liveryEditDescription">Description</label><input id="liveryEditDescription" maxlength="1000"></div>
+                        </div>
+                        <label class="admin-check"><input id="liveryEditPublished" type="checkbox"> Public download enabled</label>
+                        <div id="liveryEditStatus" class="admin-status" role="status" aria-live="polite"></div>
+                        <div class="admin-actions"><button class="admin-button primary" type="submit">Save livery changes</button><button class="admin-button secondary" id="liveryEditCancel" type="button">Cancel</button></div>
+                    </form>
+                    <div id="liveryFileAdminList" class="livery-admin-file-list"><div class="admin-empty">Loading livery files…</div></div>
+                </section>
+            </section>
+        </section>
+    </div>
+</main>
+
+<footer>
+
+    <div class="container">
+
+        <div class="foot-top">
+
+            <div>
+
+                <a class="brand" href="index.html">
+
+                    <img
+                        class="brand-logo"
+                        src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                        alt="Echo Air Group Logo"
+                    >
+
+                    <div class="brand-text">
+                        ECHO AIR GROUP
+                        <small>6L · ECV · CLOVER</small>
+                    </div>
+
+                </a>
+
+                <p style="max-width:450px">
+                    Virtual aviation. Real passion.
+                    A community built for pilots who love
+                    the world of flight simulation.
+                </p>
+
+                <div class="footer-social">
+
+                    <a
+                        href="https://discord.gg/e7ePxYA24"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Discord"
+                    >
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL3851zWBAakGfTIxIoavLpD9xempKolcjVkbw-HmqvrpX_orWo4J7FMgr84kloUD2WyNy33gU7V6uQoLq3_g3esyH0N_u-oEsU5-w8CCR&s=10"
+                            alt="Discord"
+                        >
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@echoairgroup"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="TikTok"
+                    >
+                        <img
+                            src="https://sf-static.tiktokcdn.com/obj/eden-sg/uhtyvueh7nulogpoguhm/tiktok-icon2.png"
+                            alt="TikTok"
+                        >
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="foot-links">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="fleet.html">Fleet</a>
+                <a href="routes.html">Routes</a>
+                <a href="team.html">Team</a>
+                <a href="#news">News</a>
+                <a href="join.html">Join Us</a>
+                <a href="manual.html">Pilot Manual</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+                <a href="booking.html">Book a flight</a>
+                <a href="join.html">Register</a>
+                <a href="#operations">Operations</a>
+                <a href="#faq">FAQ</a>
+
+            </div>
+
+        </div>
+
+        <div class="copy">
+            <span>© 2026 Echo Air Group. Virtual airline.</span>
+            <span>Not affiliated with any real-world airline.</span>
+        </div>
+
+    </div>
+
+</footer>
+
+<script src="site-shell.js?v=20261218-my-echo"></script>
+<script src="site-content.js"></script>
+<script src="admin-panel.js"></script>
+<script src="livery-admin.js?v=20261205-delete-fix-2"></script>
+<script src="platform-admin.js"></script>
+</body>
+</html>
