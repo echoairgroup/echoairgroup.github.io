@@ -1,7 +1,9 @@
-/* Echo Air Group — live livery catalogue and direct file downloads */
+/* Echo Air Group — GitHub Releases-backed public livery catalogue */
 (() => {
     "use strict";
-    const API_BASE = "https://echo-air-group-api.onrender.com/api";
+
+    const CATALOGUE_URL = "liveries-manifest.json?v=20261220-github-releases";
+    const RELEASE_URL_PREFIX = "https://github.com/echoairgroup/Echo-Air-Group/releases/download/";
     const grid = document.getElementById("liveryGrid");
     const search = document.getElementById("liverySearch");
     const count = document.getElementById("liveryResultCount");
@@ -17,8 +19,21 @@
     const simulatorNames = {
         msfs2020: "Microsoft Flight Simulator 2020",
         msfs2024: "Microsoft Flight Simulator 2024",
-        xplane: "X-Plane"
+        xplane: "X-Plane",
+        unspecified: "Simulator not specified"
     };
+
+    function isValidDownloadUrl(value) {
+        try {
+            const url = new URL(String(value || ""));
+            return url.protocol === "https:" &&
+                url.hostname === "github.com" &&
+                url.pathname.startsWith("/echoairgroup/Echo-Air-Group/releases/download/") &&
+                !url.username && !url.password;
+        } catch {
+            return false;
+        }
+    }
 
     function formatBytes(value) {
         const bytes = Number(value || 0);
@@ -54,11 +69,10 @@
             }, { once: true });
             visual.appendChild(image);
         } else {
-            // Keep the card branded instead of drawing an inaccurate aircraft silhouette.
+            // Do not invent aircraft artwork; use the collection's branded fallback.
             visual.classList.add("image-fallback");
         }
-        const visualLabel = make("span", "livery-aircraft-visual-label", "ECHO AIR GROUP · LIVERY COLLECTION");
-        visual.appendChild(visualLabel);
+        visual.appendChild(make("span", "livery-aircraft-visual-label", "ECHO AIR GROUP · LIVERY COLLECTION"));
         card.appendChild(visual);
 
         const body = make("div", "livery-aircraft-body");
@@ -69,32 +83,43 @@
 
         const fileList = make("div", "livery-aircraft-files");
         files.forEach(file => {
+            if (!isValidDownloadUrl(file.download_url)) return;
+
             const row = make("article", "livery-download-row");
-            row.dataset.simulator = file.simulator;
+            row.dataset.simulator = file.simulator || "unspecified";
             row.dataset.search = [
-                file.display_name, file.registration, file.filename, simulatorNames[file.simulator]
+                file.display_name, file.registration, file.filename,
+                simulatorNames[file.simulator] || simulatorNames.unspecified
             ].join(" ").toLowerCase();
 
             const details = make("div", "livery-download-details");
-            const label = file.display_name + (file.registration ? " · " + file.registration : "");
+            const displayName = String(file.display_name || file.filename || "Livery file");
+            const registration = String(file.registration || "");
+            const label = registration && !displayName.toUpperCase().includes(registration.toUpperCase())
+                ? displayName + " · " + registration
+                : displayName;
             details.appendChild(make("strong", "livery-download-name", label));
+
             const meta = [
-                simulatorNames[file.simulator] || file.simulator,
+                simulatorNames[file.simulator] || simulatorNames.unspecified,
                 file.filename,
                 formatBytes(file.size_bytes)
             ].filter(Boolean).join(" · ");
             details.appendChild(make("span", "livery-download-meta", meta));
 
             const download = make("a", "livery-download", "Download");
-            download.href = API_BASE + "/liveries/" + encodeURIComponent(file.id) + "/download";
-            download.setAttribute("aria-label", "Download " + file.display_name);
-            download.setAttribute("rel", "nofollow");
+            download.href = file.download_url;
+            download.setAttribute("aria-label", "Download " + displayName);
+            download.setAttribute("rel", "nofollow noopener noreferrer");
+            download.setAttribute("title", "Download directly from Echo Air Group GitHub Releases");
             const arrow = make("span", "", "↓");
             arrow.setAttribute("aria-hidden", "true");
             download.appendChild(arrow);
+
             row.append(details, download);
             fileList.appendChild(row);
         });
+
         body.appendChild(fileList);
         card.appendChild(body);
         return card;
@@ -120,8 +145,7 @@
                 if (visible) cardVisibleFiles += 1;
             });
 
-            const matchesAircraft = !query || card.dataset.search.includes(query);
-            if (cardVisibleFiles > 0 && (matchesAircraft || rows.some(row => !row.hidden))) {
+            if (cardVisibleFiles > 0) {
                 visibleAircraft += 1;
                 visibleFiles += cardVisibleFiles;
                 grid.appendChild(card);
@@ -132,21 +156,23 @@
         empty.hidden = visibleFiles !== 0;
         empty.querySelector("strong").textContent = liveries.length
             ? "No matching liveries found."
-            : "No liveries have been published yet.";
+            : "No downloadable release files have been published yet.";
         empty.querySelector("span").textContent = liveries.length
             ? "Try another search or simulator filter."
-            : "The Echo Air Group team will add aircraft and files here.";
+            : "Published Echo Air Group GitHub Release assets will appear here automatically.";
         if (loading) loading.hidden = true;
         grid.dataset.aircraftCount = String(visibleAircraft);
     }
 
     async function loadCatalogue() {
         try {
-            const response = await fetch(API_BASE + "/liveries", { cache: "no-store" });
-            if (!response.ok) throw new Error("The livery library could not be loaded (HTTP " + response.status + ").");
+            const response = await fetch(CATALOGUE_URL, { cache: "no-store" });
+            if (!response.ok) throw new Error("The release catalogue could not be loaded (HTTP " + response.status + ").");
             const data = await response.json();
             aircraft = Array.isArray(data.aircraft) ? data.aircraft : [];
-            liveries = Array.isArray(data.liveries) ? data.liveries : [];
+            liveries = (Array.isArray(data.liveries) ? data.liveries : [])
+                .filter(file => isValidDownloadUrl(file.download_url) && Number(file.size_bytes) > 0);
+            if (!liveries.length) throw new Error("No downloadable release files are listed in the catalogue.");
             render();
         } catch (error) {
             if (loading) loading.textContent = "The livery library is temporarily unavailable. Please refresh the page.";
