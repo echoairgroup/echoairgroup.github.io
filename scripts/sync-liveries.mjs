@@ -26,13 +26,13 @@ async function getReleases() {
 
 function classify(release) {
   const value = `${release.tag_name || ""} ${release.name || ""}`.toUpperCase();
-  if (/737[\\s._-]*MAX[\\s._-]*8|737MAX8/.test(value)) {
+  if (/737.*MAX.*8|737MAX8/.test(value)) {
     return { key: "ifly|737max8", name: "Boeing 737 MAX 8", manufacturer: "Boeing", addon_name: "iFly" };
   }
-  if (/737[\\s._-]*800/.test(value)) {
+  if (/737.*800/.test(value)) {
     return { key: "pmdg|737800", name: "Boeing 737-800", manufacturer: "Boeing", addon_name: "PMDG" };
   }
-  if (/A350[\\s._-]*900/.test(value)) {
+  if (/A350.*900/.test(value)) {
     return { key: "inibuilds|a350900", name: "Airbus A350-900", manufacturer: "Airbus", addon_name: "iniBuilds" };
   }
   if (/A320NEO|A32NX/.test(value)) {
@@ -47,9 +47,9 @@ function classify(release) {
 
 function simulator(release) {
   const value = `${release.tag_name || ""} ${release.name || ""}`;
-  if (/MSFS[\\s._-]*2024|Microsoft Flight Simulator[\\s._-]*2024/i.test(value)) return "msfs2024";
-  if (/MSFS[\\s._-]*2020|Microsoft Flight Simulator[\\s._-]*2020/i.test(value)) return "msfs2020";
-  if (/X[\\s._-]*Plane/i.test(value)) return "xplane";
+  if (/MSFS.*2024|Microsoft Flight Simulator.*2024/i.test(value)) return "msfs2024";
+  if (/MSFS.*2020|Microsoft Flight Simulator.*2020/i.test(value)) return "msfs2020";
+  if (/X-?PLANE/i.test(value)) return "xplane";
   return "unspecified";
 }
 
@@ -70,7 +70,7 @@ for (const release of releases) {
         !Number.isSafeInteger(asset.size) || asset.size <= 0) continue;
 
     const displayName = String(release.name || asset.name).trim();
-    const registration = displayName.match(/\\b9H-[A-Z]{3}\\b/i)?.[0]?.toUpperCase() || "";
+    const registration = displayName.match(/9H-[A-Z]{3}/i)?.[0]?.toUpperCase() || "";
     files.push({
       id: asset.id,
       aircraft_key: aircraft.key,
