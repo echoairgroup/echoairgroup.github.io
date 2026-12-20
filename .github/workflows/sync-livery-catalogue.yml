@@ -2,6 +2,12 @@ name: Sync published livery downloads
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/sync-liveries.mjs"
+      - ".github/workflows/sync-livery-catalogue.yml"
   schedule:
     - cron: "23 */6 * * *"
 
