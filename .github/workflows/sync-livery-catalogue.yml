@@ -1,0 +1,35 @@
+name: Sync published livery downloads
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rebuild catalogue from published GitHub Releases
+        run: node scripts/sync-liveries.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit changed catalogue
+        run: |
+          if git diff --quiet -- liveries-manifest.json; then
+            echo "Livery catalogue is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add liveries-manifest.json
+          git commit -m "Sync published livery downloads"
+          git push
