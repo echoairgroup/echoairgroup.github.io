@@ -50,17 +50,26 @@ function schedulePanel(data){
  const meta=el("div","px-event-meta");meta.append(el("time","",dateTime(p.scheduledDeparture)),el("small","",p.assignedToMe?"Assigned to you":(p.status||"Published")));row.append(copy,meta);box.append(row);});return box;
 }
 function notificationsPanel(data){
- const box=panel("Notification inbox","Platform notices published by Echo Air Group staff.","Refresh notices ↻","my-echo.html");
+ const box=panel("Notification inbox","Personal confirmations for community events and flight assignments.","Refresh notices ↻","my-echo.html");
  if(data._error){empty(box,data._error);return box;}
  const items=Array.isArray(data.notifications)?data.notifications:[];
  const unread=Number(data.unreadCount)||items.filter(n=>n.is_read!==true).length;
  summary(box,"unread",unread,"all notices",items.length);
- if(!items.length){empty(box,"Your notification inbox is clear. New platform notices will appear here when published.");return box;}
+ if(!items.length){empty(box,"Your notification inbox is clear. Confirmations for event registrations and flight assignments will appear here.");return box;}
  items.slice(0,8).forEach(item=>{
   const row=el("article","px-notification-item px-notification-"+String(item.level||"info")),copy=el("div","px-notification-copy");
   copy.append(el("small","",String(item.level||"info").toUpperCase()+" · "+date(item.created_at)),el("strong","",item.title||"Echo notification"),el("p","",item.message||""));
   const actions=el("div","px-notification-actions"),read=el("span","px-notification-read-state",item.is_read?"Read":"Unread");
   actions.append(read);
+  if(item.link_url){
+   try{
+    const target=new URL(item.link_url,window.location.href);
+    if(target.origin===window.location.origin){
+     const open=link("Open ↗",target.href,"px-module-link");
+     actions.append(open);
+    }
+   }catch(_){}
+  }
   if(item.is_read!==true){
    const button=el("button","px-notification-mark","Mark as read");button.type="button";
    button.addEventListener("click",async()=>{
