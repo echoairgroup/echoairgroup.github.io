@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101710">
+<meta name="description" content="Explore airports connected by completed Echo Air Group flights. Activity is based on imported NewSky route history.">
+<meta name="robots" content="index,follow"><title>Airport Explorer — Echo Air Group</title>
+<link rel="canonical" href="https://echoairgroup.github.io/airport-explorer.html">
+<link rel="icon" type="image/png" sizes="96x96" href="https://echoairgroup.github.io/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://echoairgroup.github.io/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site-shell.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="airport-explorer.css?v=20261225-preview">
+</head><body>
+<a class="skip-link" href="#airportExplorerMain">Skip to content</a>
+<header id="siteHeader">
+    <div class="container nav">
+
+        <a class="brand" href="index.html" aria-label="Echo Air Group home">
+            <img
+                class="brand-logo"
+                src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                alt="Echo Air Group Logo"
+            >
+            <div class="brand-text">
+                ECHO AIR GROUP
+                <small>6L · ECV · CLOVER</small>
+            </div>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary navigation">
+            <a class="active" href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+        </nav>
+
+        <a class="register" href="join.html">REGISTER</a>
+
+        <button
+            class="menu"
+            id="menuButton"
+            onclick="toggleMenu()"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+        >☰</button>
+
+    </div>
+
+    <div id="mobileNav" class="mobileNav">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="fleet.html">Fleet</a>
+            <a href="routes.html">Routes</a>
+            <a href="team.html">Team</a>
+            <a href="#news">News</a>
+            <a href="join.html">Join Us</a>
+            <a href="manual.html">Pilot Manual</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+            <a href="booking.html">Book a flight</a>
+            <a href="join.html">Register</a>
+        </div>
+    </div>
+</header>
+
+<main id="airportExplorerMain">
+<section class="airport-hero"><div class="airport-container airport-hero-inner">
+<span class="airport-eyebrow">NETWORK INTELLIGENCE · IMPORTED NEWSKY HISTORY</span>
+<h1>Airport <span>Explorer.</span></h1>
+<p>Discover the airports connected by completed Echo Air Group flights. Search by ICAO code, airport name, city or country, then explore the recorded route network on the map.</p>
+<div class="airport-hero-actions"><a class="airport-action primary" href="#airport-network">Explore network</a><a class="airport-action" href="routes.html">Completed routes ↗</a><a class="airport-action" href="route-centre.html">Route Centre ↗</a></div>
+</div></section>
+<section class="airport-content" id="airport-network"><div class="airport-container">
+<div class="airport-sync-row"><span class="airport-sync-indicator">Imported flight network</span><span id="airportExplorerSync" role="status" aria-live="polite">Loading NewSky route history…</span></div>
+<div class="airport-stats" id="airportExplorerStats">
+<article class="airport-stat"><span>Airports in network</span><strong>—</strong><small>Waiting for imported routes</small></article>
+<article class="airport-stat"><span>Recorded route pairs</span><strong>—</strong><small>Waiting for imported routes</small></article>
+<article class="airport-stat"><span>Completed flights</span><strong>—</strong><small>Waiting for imported routes</small></article>
+<article class="airport-stat"><span>Flights · last 30 days</span><strong>—</strong><small>Waiting for imported routes</small></article></div>
+<div class="airport-layout">
+<section class="airport-panel"><div class="airport-panel-heading"><div><h2>Echo Air Group airport map</h2><p>Recorded routes between airports in the imported network</p></div><span class="airport-map-status" id="airportMapStatus">Preparing map…</span></div>
+<div id="airportExplorerMap" role="region" aria-label="Map of airports and routes from completed Echo Air Group flights"><div class="airport-map-fallback">Loading airport map…</div></div>
+<p class="airport-map-note">Historical completed-flight activity, not live aircraft positions. Airport details use OurAirports reference data; map tiles are provided by OpenStreetMap.</p></section>
+<section class="airport-panel airport-directory-panel"><div class="airport-panel-heading"><div><h2>Airport directory</h2><p>Airports present in completed flight records</p></div></div>
+<div class="airport-directory-tools"><input id="airportExplorerSearch" class="airport-search" type="search" placeholder="Search ICAO, city or country…" autocomplete="off" aria-label="Search airports">
+<select id="airportExplorerSort" class="airport-sort" aria-label="Sort airports"><option value="movements">Most flown</option><option value="recent">Most recent</option><option value="name">A–Z</option></select></div>
+<div id="airportExplorerCount" class="airport-explorer-count" aria-live="polite">Loading airport records…</div>
+<div id="airportExplorerList" class="airport-list" aria-live="polite"><div class="airport-list-empty">Loading airports from completed NewSky route history…</div></div>
+<div class="airport-detail" id="airportExplorerDetail" aria-live="polite"><span class="airport-detail-kicker">AIRPORT DETAILS</span><h3>Select an airport</h3><p>Choose an airport from the list or select a marker on the map.</p></div></section>
+</div></div></section>
+</main>
+<footer>
+
+    <div class="container">
+
+        <div class="foot-top">
+
+            <div>
+
+                <a class="brand" href="index.html">
+
+                    <img
+                        class="brand-logo"
+                        src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913"
+                        alt="Echo Air Group Logo"
+                    >
+
+                    <div class="brand-text">
+                        ECHO AIR GROUP
+                        <small>6L · ECV · CLOVER</small>
+                    </div>
+
+                </a>
+
+                <p style="max-width:450px">
+                    Virtual aviation. Real passion.
+                    A community built for pilots who love
+                    the world of flight simulation.
+                </p>
+
+                <div class="footer-social">
+
+                    <a
+                        href="https://discord.gg/e7ePxYA24"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Discord"
+                    >
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL3851zWBAakGfTIxIoavLpD9xempKolcjVkbw-HmqvrpX_orWo4J7FMgr84kloUD2WyNy33gU7V6uQoLq3_g3esyH0N_u-oEsU5-w8CCR&s=10"
+                            alt="Discord"
+                        >
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@echoairgroup"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="TikTok"
+                    >
+                        <img
+                            src="https://sf-static.tiktokcdn.com/obj/eden-sg/uhtyvueh7nulogpoguhm/tiktok-icon2.png"
+                            alt="TikTok"
+                        >
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="foot-links">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="fleet.html">Fleet</a>
+                <a href="routes.html">Routes</a>
+                <a href="team.html">Team</a>
+                <a href="#news">News</a>
+                <a href="join.html">Join Us</a>
+                <a href="manual.html">Pilot Manual</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="academy.html">Aviation Academy</a>
+            <a href="ranking.html">Pilot Dashboard</a>
+                <a href="booking.html">Book a flight</a>
+                <a href="join.html">Register</a>
+                <a href="#operations">Operations</a>
+                <a href="#faq">FAQ</a>
+
+            </div>
+
+        </div>
+
+        <div class="copy">
+            <span>© 2026 Echo Air Group. Virtual airline.</span>
+            <span>Not affiliated with any real-world airline.</span>
+        </div>
+
+    </div>
+
+</footer>
+<script src="script.js"></script><script src="site-shell.js?v=20261225-airport-explorer"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="airport-explorer.js?v=20261225-preview"></script>
+</body></html>
