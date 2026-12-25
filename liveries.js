@@ -157,9 +157,11 @@
         empty.querySelector("strong").textContent = liveries.length
             ? "No matching liveries found."
             : "No downloadable release files have been published yet.";
-        empty.querySelector("span").textContent = liveries.length
-            ? "Try another search or simulator filter."
-            : "Published Echo Air Group GitHub Release assets will appear here automatically.";
+        empty.querySelector("span").textContent = activeSimulator === "xplane"
+            ? "No release is currently labelled as X-Plane-compatible in the verified catalogue."
+            : liveries.length
+                ? "Try another search or simulator filter."
+                : "Published Echo Air Group GitHub Release assets will appear here automatically.";
         if (loading) loading.hidden = true;
         grid.dataset.aircraftCount = String(visibleAircraft);
     }
