@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" role="img" aria-label="Echo Air Group">
+  <rect x="1" y="1" width="102" height="102" rx="23" fill="#090d08" stroke="#ace336" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M19 35h67v9H19zm0 17h52v9H19zm0 17h39v9H19z" fill="#ace336"/>
+  <path d="M26 20h61L57 34H12z" fill="#fff"/>
+  <path d="M63 69l29-10-15 23H49z" fill="#ace336"/>
+</svg>
