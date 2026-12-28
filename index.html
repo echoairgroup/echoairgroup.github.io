@@ -18,7 +18,7 @@
 
     <meta
         name="description"
-        content="Fly with Echo Air Group, a virtual airline for Microsoft Flight Simulator and X-Plane pilots. Explore our fleet, completed routes, pilot community and flight operations."
+        content="Echo Air Group is a virtual airline for Microsoft Flight Simulator and X-Plane pilots. Explore completed-flight routes, aircraft records, pilot resources and community tools."
     >
     <meta property="og:type" content="website">
     <meta property="og:title" content="Echo Air Group — Virtual Airline">
@@ -53,6 +53,7 @@
         name="robots"
         content="index, follow"
     >
+    <link rel="canonical" href="https://echoairgroup.github.io/">
 
     
 
@@ -2379,6 +2380,7 @@ footer p {
     <link rel="stylesheet" href="site-shell.css">
     <link rel="stylesheet" href="homepage-enhancements.css?v=20261214-2">
     <link rel="stylesheet" href="homepage-map.css?v=20261215-1">
+    <link rel="stylesheet" href="learning-centre.css">
 
     
     
@@ -2493,10 +2495,7 @@ footer p {
         </h1>
 
         <p>
-            Echo Air Group brings together pilots from around the world
-            for realistic, social and enjoyable virtual airline operations.
-            Fly your favorite aircraft, explore our network and become part
-            of a growing aviation community.
+            Echo Air Group is a virtual airline for flight-simulation pilots using Microsoft Flight Simulator and X-Plane. Explore routes backed by completed NewSky flights, browse aircraft records and keep track of your pilot activity in one place.
         </p>
 
         <div class="actions">
@@ -2587,9 +2586,7 @@ footer p {
             <span class="eyebrow">Welcome Aboard</span>
             <h2>One group. <span>One passion.</span></h2>
             <p>
-                Whether you are taking your first flight or have thousands
-                of hours in the simulator, Echo Air Group gives you a place
-                to fly, learn and meet other aviation enthusiasts.
+                Echo Air Group brings flight-simulation pilots together around a shared route network, a published virtual fleet and tools for planning, learning and reviewing completed flights.
             </p>
         </div>
 
@@ -2649,9 +2646,7 @@ footer p {
             <span class="eyebrow">Built For Aviation Fans</span>
             <h3>A virtual airline with room to <span class="light-green">grow.</span></h3>
             <p>
-                Echo Air Group is designed to make virtual airline flying
-                feel rewarding without making it unnecessarily complicated.
-                Choose an aircraft, pick a destination and enjoy the flight.
+                Our public network is built from recorded activity, not invented schedules. Browse completed routes, check the aircraft records behind our fleet directory and use the Pilot Manual for current membership and operating information.
             </p>
 
             <ul class="check-list">
@@ -2683,10 +2678,10 @@ footer p {
                 <h2>Routes our pilots <span>have flown.</span></h2>
                 <p>A real picture of where Echo Air Group pilots have flown, built from completed flights imported from NewSky.</p>
             </div>
-            <span class="home-network-updated" id="eagHomeNetworkUpdated">Loading flight history…</span>
+            <span class="home-network-updated" id="eagHomeNetworkUpdated">Last sync appears when imported NewSky data is available.</span>
         </div>
         <div class="home-route-grid" id="eagHomeRouteCards" aria-live="polite">
-            <div class="home-data-state">Loading completed route history…</div>
+            <div class="home-data-state">This directory is populated from completed flights imported from NewSky. The recorded airport pairs appear here when the flight-data service is available.</div>
         </div>
         <div class="home-section-actions">
             <a class="btn btn-primary" href="routes.html">Explore the full route network</a>
@@ -3064,6 +3059,22 @@ footer p {
     </div>
 
 </section>
+<section class="home-learning-promo" aria-labelledby="home-learning-title">
+  <div class="container home-learning-inner">
+    <div>
+      <span class="eyebrow">Pilot learning centre</span>
+      <h2 id="home-learning-title">Know the network. <span>Fly with confidence.</span></h2>
+      <p>Explore practical guides written around the tools and data Echo Air Group actually uses: choosing a route, understanding imported flight history and checking simulator and livery compatibility.</p>
+      <a class="btn btn-primary" href="learning-centre.html">Explore the Learning Centre</a>
+    </div>
+    <div class="home-learning-links" aria-label="Featured pilot guides">
+      <a href="first-flight.html"><span>Your first flight with Echo</span><span aria-hidden="true">→</span></a>
+      <a href="flight-data-explained.html"><span>How flight history works</span><span aria-hidden="true">→</span></a>
+      <a href="simulator-compatibility.html"><span>Simulator compatibility</span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
 
 <section class="operations-section home-recent-activity-section reveal" id="recent-activity">
     <div class="container">
@@ -3076,7 +3087,7 @@ footer p {
             <a class="newsky-button" href="routes.html#recent-flights">All recent flights ↗</a>
         </div>
         <div class="home-flight-grid" id="eagHomeRecentFlights" aria-live="polite">
-            <div class="home-data-state">Loading recent completed flights…</div>
+            <div class="home-data-state">Recent completed flights from linked pilot accounts appear here after NewSky records have been imported. Planned flights are not included.</div>
         </div>
         <p class="home-data-note">Activity is updated from completed NewSky flight records after they are imported. Planned flights are not counted as completed activity.</p>
     </div>
@@ -3102,10 +3113,10 @@ footer p {
                     <strong>Recent flight activity</strong>
                     <span>Completed Echo Air Group flights · Last 30 days</span>
                 </div>
-                <span class="home-map-status" id="eagHomeMapStatus" role="status" aria-live="polite">Loading flight history…</span>
+                <span class="home-map-status" id="eagHomeMapStatus" role="status" aria-live="polite">Completed-flight map · last 30 days when data is available</span>
             </div>
             <div id="eagHomeRecentRoutesMap" class="home-recent-routes-map" role="region" aria-label="Map of Echo Air Group routes completed in the last 30 days">
-                <div class="home-map-message">Loading recent flight routes…</div>
+                <div class="home-map-message">This map represents airport pairs from completed NewSky flight records. It does not show live aircraft positions.</div>
             </div>
             <p class="home-map-note">This interactive map uses real airport coordinates and OpenStreetMap tiles. Routes show completed NewSky flight history, not live aircraft positions. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Map data © OpenStreetMap contributors</a>. For current traffic, open the <a href="https://newsky.app/map/ecv" target="_blank" rel="noopener noreferrer">NewSky live map</a>.</p>
         </div>
@@ -3417,7 +3428,7 @@ footer p {
         <span class="eag-section-kicker">Echo Air Group systems</span>
         <h2>Live system status</h2>
         <p class="eag-section-intro">A live view of the backend, database, Discord bot and NewSky synchronization.</p>
-        <div id="eagLiveStatus"><div class="eag-empty-state">Checking the live systems…</div></div>
+        <div id="eagLiveStatus"><div class="eag-empty-state">Live backend, database, Discord and NewSky status is shown here when the status service responds. Unavailable values are not estimated.</div></div>
     </div>
 </section>
 
