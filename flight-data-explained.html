@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101410">
+  <meta name="description" content="Learn how Echo Air Group uses completed NewSky flight records for routes, recent activity, fleet history and airport maps, including the limits of each dataset.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://echoairgroup.github.io/flight-data-explained.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Echo Air Group">
+  <meta property="og:title" content="Understanding Flight History — Echo Air Group">
+  <meta property="og:description" content="Learn how Echo Air Group uses completed NewSky flight records for routes, recent activity, fleet history and airport maps, including the limits of each dataset.">
+  <meta property="og:url" content="https://echoairgroup.github.io/flight-data-explained.html">
+  <meta property="og:image" content="https://echoairgroup.github.io/echo-air-group-logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Understanding Flight History — Echo Air Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site-shell.css">
+  <link rel="stylesheet" href="learning-centre.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Understanding Flight History — Echo Air Group","description":"Learn how Echo Air Group uses completed NewSky flight records for routes, recent activity, fleet history and airport maps, including the limits of each dataset.","url":"https://echoairgroup.github.io/flight-data-explained.html","isPartOf":{"@type":"WebSite","name":"Echo Air Group","url":"https://echoairgroup.github.io/"}}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Echo Air Group home">
+      <img class="brand-logo" src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913" alt="Echo Air Group logo">
+      <span class="brand-text">ECHO AIR GROUP<small>6L · ECV · CLOVER</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Primary navigation">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="fleet.html">Fleet</a><a href="routes.html">Routes</a><a href="team.html">Team</a><a href="index.html#news">News</a><a href="join.html">Join Us</a><a href="manual.html">Pilot Manual</a><a href="contact.html">Contact Us</a><a href="academy.html">Aviation Academy</a><a href="ranking.html">Pilot Dashboard</a><a href="booking.html">Book a flight</a>
+    </nav>
+    <a class="register" href="join.html">REGISTER</a>
+    <button class="menu" id="menuButton" onclick="toggleMenu()" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+  </div>
+  <div id="mobileNav" class="mobileNav"><div class="container">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="fleet.html">Fleet</a><a href="routes.html">Routes</a><a href="team.html">Team</a><a href="index.html#news">News</a><a href="join.html">Join Us</a><a href="manual.html">Pilot Manual</a><a href="contact.html">Contact Us</a><a href="academy.html">Aviation Academy</a><a href="ranking.html">Pilot Dashboard</a><a href="booking.html">Book a flight</a><a href="join.html">Register</a>
+  </div></div>
+</header>
+
+<main id="main-content">
+  <section class="learning-hero learning-hero-compact">
+    <div class="container learning-hero-inner">
+      <span class="learning-kicker">Technical guide · Data transparency</span>
+      <h1>Understanding our <span>flight history.</span></h1>
+      <p class="learning-lead">Learn where the route directory, recent flights, fleet records and map information come from — and what each of them does not claim to show.</p>
+      <div class="learning-actions"><a class="btn btn-primary" href="routes.html">Explore Routes</a><a class="btn btn-outline" href="fleet.html">Explore Fleet</a></div>
+    </div>
+  </section>
+  <section class="learning-section"><div class="container learning-article-layout">
+    <article class="learning-article">
+      <div class="learning-callout"><strong>Our data principle</strong><p>Public activity should reflect records that Echo Air Group has actually imported. When a service is unavailable, the website should say so rather than inventing a route, flight, aircraft location or statistic.</p></div>
+      <h2>Completed flights are the source for activity</h2>
+      <p>The Routes page describes its records as completed flights imported from NewSky. Recent activity is built from linked Echo pilot accounts after those records are synchronized. Planned flights are not counted as completed activity.</p>
+      <p>This means the public feed is a record of imported history, not a live schedule. A newly completed flight may take time to appear while NewSky or the Echo import service processes the record.</p>
+      <h2>How a flown route is counted</h2>
+      <p>The route directory groups departure and arrival airport pairs found in completed flight history. When a new completed flight is imported, it can contribute to the corresponding route's history. The directory's active and archived labels are website network-management labels; they do not mirror an unpublished NewSky schedule list.</p>
+      <p>Archiving a route does not delete the completed flight records behind it. It changes how the route is presented in the public network directory.</p>
+      <h2>What the flight map shows</h2>
+      <p>The map on the Routes page plots airports and route pairs associated with completed flights in the selected period. Airport positions are matched using public airport reference data.</p>
+      <p>It is not a live aircraft-position tracker. The line between two airports represents a recorded departure-to-arrival pair; it does not show the aircraft's current position or its exact flown track. Use the NewSky live map linked from the Routes page for current traffic information.</p>
+      <h2>What an observed aircraft means</h2>
+      <p>The Fleet page can list aircraft registrations found in Echo Air Group's imported flight history, including records from pilots who have not linked a website account. A registration appearing in the list confirms that it exists in the imported history; it does not confirm that the aircraft is currently operating, parked at its last departure airport or available for a new flight.</p>
+      <h2>Why numbers may temporarily be unavailable</h2>
+      <p>Live totals and recent activity depend on the Echo website API and its connection to the imported records. A blank value or unavailable message means the website could not confirm the value at that moment. It should not be interpreted as zero flights or as proof that no pilots are active.</p>
+      <p>When checking an issue, compare the last-sync information and the live system status with the corresponding NewSky record. For persistent problems, send the team the page URL and the approximate time you checked it.</p>
+      <div class="learning-next-links"><a href="routes.html">Browse the route directory →</a><a href="fleet.html">View observed aircraft →</a></div>
+    </article>
+    <aside class="learning-article-aside"><span class="eyebrow">Related pages</span><h3>Explore the underlying tools.</h3><a href="routes.html">Routes and recent flights</a><a href="operations-center.html">Operations Center</a><a href="fleet.html">Observed Fleet</a><a href="ranking.html">Pilot Dashboard</a><a href="contact.html">Report a data issue</a></aside>
+  </div></section>
+</main>
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913" alt="Echo Air Group logo">
+          <span class="brand-text">ECHO AIR GROUP<small>6L · ECV · CLOVER</small></span>
+        </a>
+        <p style="max-width:450px">Virtual aviation. Real passion. A community built for pilots who love the world of flight simulation.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="fleet.html">Fleet</a><a href="routes.html">Routes</a><a href="team.html">Team</a><a href="join.html">Join Us</a><a href="manual.html">Pilot Manual</a><a href="contact.html">Contact Us</a><a href="academy.html">Aviation Academy</a><a href="ranking.html">Pilot Dashboard</a><a href="booking.html">Book a flight</a><a href="liveries.html">Liveries</a>
+      </nav>
+    </div>
+    <div class="copy"><span>© <span data-current-year>2026</span> Echo Air Group. Virtual airline.</span><span>Not affiliated with any real-world airline.</span></div>
+  </div>
+</footer>
+<script src="site-shell.js?v=20261228-adsense-preview"></script>
+<script src="site-content.js"></script>
+</body>
+</html>
