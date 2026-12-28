@@ -3,6 +3,13 @@
   "use strict";
   const API_BASE = "https://echo-air-group-api.onrender.com/api";
   const FORM_ID = "lzhwmmwkoq5";
+  const host = window.location.hostname.toLowerCase();
+  const isPreviewHost =
+    host.endsWith(".onrender.com") ||
+    host.endsWith(".vercel.app") ||
+    host.endsWith(".netlify.app") ||
+    host === "localhost" ||
+    host === "127.0.0.1";
   let sdkPromise = null;
 
   function loadForminit() {
@@ -87,11 +94,15 @@
 
     form.addEventListener("submit", async event => {
       event.preventDefault();
+      const status = form.querySelector("[data-application-status]");
+      if (isPreviewHost) {
+        if (status) status.textContent = "Pilot applications are disabled in this preview. Nothing has been sent to the live application system.";
+        return;
+      }
       if (form.dataset.submitting === "true" || form.dataset.submitted === "true") return;
 
       const sourceData = new FormData(form);
       const trap = String(sourceData.get("website") || "").trim();
-      const status = form.querySelector("[data-application-status]");
       const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
 
       if (trap) {
