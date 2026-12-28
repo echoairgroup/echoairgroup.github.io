@@ -106,7 +106,7 @@
           <h2>Our flown <span>routes.</span></h2>
           <p>Routes are added automatically when NewSky synchronizes a completed flight. Managers can archive or restore a route in the Admin Center without deleting its flight history.</p>
         </div>
-        <div class="route-data-status"><span class="route-live-indicator"></span><span id="eagRoutesUpdated">Connecting to NewSky data…</span></div>
+        <div class="route-data-status"><span class="route-live-indicator"></span><span id="eagRoutesUpdated">Imported NewSky flight history</span></div>
       </div>
       <div id="eagRouteStats" class="route-stats" aria-live="polite">
         <div class="route-stat"><span>Routes recorded</span><strong>—</strong></div>
@@ -120,9 +120,9 @@
         <select id="eagRouteFilter" class="route-filter">
           <option value="all">All routes</option><option value="active">Active routes</option><option value="archived">Archived routes</option>
         </select>
-        <span id="eagRouteCount" class="route-result-count">Loading routes…</span>
+        <span id="eagRouteCount" class="route-result-count">Completed-flight history</span>
       </div>
-      <div id="eagRouteCards" class="route-card-grid"><div class="route-empty-state">Loading routes from imported NewSky flights…</div></div>
+      <div id="eagRouteCards" class="route-card-grid"><div class="route-empty-state">This directory is built from completed flights imported by Echo Air Group. When the data service is available, use the search and filters above to browse the recorded airport pairs.</div></div>
       <div class="route-more-wrap"><button id="eagRouteMoreRoutes" class="route-more-button" type="button" hidden>Show more routes</button></div>
       <p class="route-footnote">“Active” and “Archived” are website network-management labels. They do not mirror NewSky’s unpublished schedule list. Archiving a route never removes the underlying completed flight records.</p>
     </div>
@@ -138,20 +138,20 @@
         </div>
         <a class="route-live-map-link" href="https://newsky.app/map/ecv" target="_blank" rel="noopener noreferrer">View live traffic on NewSky ↗</a>
       </div>
-      <div id="eagRecentSummary" class="route-recent-summary"><span class="route-summary-chip">Loading recent flight activity…</span></div>
+      <div id="eagRecentSummary" class="route-recent-summary"><span class="route-summary-chip">Completed flights imported from linked pilot accounts · last 30 days</span></div>
       <div class="route-map-card">
         <div class="route-map-card-heading">
           <div><strong>Echo Air Group flight map</strong><span>Recorded departure → arrival pairs · last 30 days</span></div>
           <span class="route-map-legend"><i></i> Flown route</span>
         </div>
-        <div id="eagFlownRoutesMap" class="eag-routes-map" role="img" aria-label="Map showing airports and routes of Echo Air Group flights completed in the last 30 days"><div class="route-map-loading">Loading route map…</div></div>
+        <div id="eagFlownRoutesMap" class="eag-routes-map" role="img" aria-label="Map showing airports and routes of Echo Air Group flights completed in the last 30 days"><div class="route-map-loading">Airport pairs on this map represent completed flight records. This is not a live aircraft-position tracker.</div></div>
         <p class="route-map-note">This is a map of completed flight history, not a live aircraft-position tracker. Airport coordinates are matched using public airport reference data.</p>
       </div>
       <div class="route-flights-heading">
         <div><h3>Recent completed flights</h3><p>Every row represents a flight imported from a linked Echo pilot account.</p></div>
         <span id="eagFlightCount" class="route-flight-count">— flights</span>
       </div>
-      <div id="eagRouteFlights" class="route-flight-table-wrap"><div class="route-empty-state">Loading recent flights…</div></div>
+      <div id="eagRouteFlights" class="route-flight-table-wrap"><div class="route-empty-state">Recent completed flight records appear here after they have been imported. No sample flights are added when the data service is unavailable.</div></div>
     </div>
   </section>
 </main>
