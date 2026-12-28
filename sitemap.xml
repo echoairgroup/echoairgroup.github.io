@@ -19,4 +19,8 @@
   <url><loc>https://echoairgroup.github.io/legal.html</loc><priority>0.3</priority></url>
   <url><loc>https://echoairgroup.github.io/cookies.html</loc><priority>0.3</priority></url>
   <url><loc>https://echoairgroup.github.io/airport-explorer.html</loc><priority>0.8</priority></url>
+  <url><loc>https://echoairgroup.github.io/learning-centre.html</loc><priority>0.8</priority></url>
+  <url><loc>https://echoairgroup.github.io/first-flight.html</loc><priority>0.8</priority></url>
+  <url><loc>https://echoairgroup.github.io/flight-data-explained.html</loc><priority>0.8</priority></url>
+  <url><loc>https://echoairgroup.github.io/simulator-compatibility.html</loc><priority>0.8</priority></url>
 </urlset>
