@@ -6,7 +6,29 @@
     const mobileNav = document.getElementById("mobileNav");
     const menuButton = document.getElementById("menuButton");
     const pageName = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-    const isPreviewHost = /\.onrender\.com$/i.test(window.location.hostname);
+    const previewHost = window.location.hostname.toLowerCase();
+    const isPreviewHost =
+        previewHost.endsWith(".onrender.com") ||
+        previewHost.endsWith(".vercel.app") ||
+        previewHost.endsWith(".netlify.app") ||
+        previewHost === "localhost" ||
+        previewHost === "127.0.0.1";
+
+    if (isPreviewHost) {
+        let robots = document.querySelector('meta[name="robots"]');
+        if (!robots) {
+            robots = document.createElement("meta");
+            robots.name = "robots";
+            document.head.appendChild(robots);
+        }
+        robots.content = "noindex,nofollow";
+
+        const previewBadge = document.createElement("div");
+        previewBadge.textContent = "PREVIEW BUILD · Changes here do not affect the live website";
+        previewBadge.setAttribute("role", "status");
+        previewBadge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:12000;max-width:calc(100vw - 28px);padding:10px 14px;border:1px solid rgba(172,227,54,.5);border-radius:8px;background:#101410;color:#eaf4dc;font:700 11px/1.4 Inter,Arial,sans-serif;letter-spacing:.04em;box-shadow:0 6px 24px rgba(0,0,0,.24)";
+        document.body.appendChild(previewBadge);
+    }
 
     // Apply the shared redesign to every public page except the original Booking experience.
     if (pageName !== "booking.html") {
