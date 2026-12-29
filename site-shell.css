@@ -1327,7 +1327,8 @@ main :is(.experience-icon, .avatar, .install-icon, .rc-stat-icon, .success-icon)
     box-shadow: none !important;
 }
 
-main :is(.experience-card::before, .card::before) {
+main .experience-card::before,
+main .card::before {
     display: none !important;
 }
 
