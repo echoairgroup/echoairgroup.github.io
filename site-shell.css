@@ -668,53 +668,49 @@ footer .copy {
 #siteHeader .register { padding: 10px 13px; font-size: 11px; }
 
 
+
+
 /* ============================================================
-   ECHO AIR GROUP — EDITORIAL AVIATION DESIGN SYSTEM
-   Visual direction: premium aviation editorial, adapted to EAG.
-   Shared by the public pages; no application logic is changed.
+   ECHO AIR GROUP — REFINED ORIGINAL IDENTITY
+   Keep the familiar EAG character while improving consistency.
    ============================================================ */
 
 :root {
-    --eag-ink: #17241a;
-    --eag-deep: #101710;
-    --eag-deep-2: #1a281b;
-    --eag-paper: #f3f1ec;
-    --eag-white: #fbfaf7;
-    --eag-fog: #e8e6df;
-    --eag-green: #ace336;
-    --eag-green-soft: #c4ef62;
-    --eag-green-dark: #6d8d35;
-    --eag-muted: #727a70;
-    --eag-line: #d8dcd3;
-    --eag-serif: "DM Serif Display", Georgia, serif;
-    --eag-sans: "Manrope", Arial, sans-serif;
-    --eag-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    --green: #ace336;
+    --green-dark: #8fca22;
+    --ink: #111612;
+    --muted: #667064;
+    --soft: #f4f7f2;
+    --line: #dfe6da;
+    --white: #ffffff;
+    --shadow: 0 14px 38px rgba(17, 24, 16, .08);
+    --eag-radius: 16px;
 }
 
 html {
-    scroll-padding-top: 100px !important;
+    scroll-padding-top: 110px !important;
     -webkit-text-size-adjust: 100%;
 }
 
 body {
     min-width: 320px;
-    background: var(--eag-paper) !important;
-    color: var(--eag-ink) !important;
-    font-family: var(--eag-sans) !important;
+    background: #fff !important;
+    color: #273025 !important;
+    font-family: Inter, Arial, sans-serif !important;
     font-size: 14px;
-    line-height: 1.75;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 
 main {
-    background: var(--eag-paper);
+    background: #fff;
 }
 
 main :is(h1, h2, h3, h4, h5) {
-    font-family: var(--eag-serif) !important;
-    font-weight: 400 !important;
-    letter-spacing: -.025em !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -.045em !important;
     line-height: 1.08;
     text-wrap: balance;
 }
@@ -724,417 +720,303 @@ main p {
 }
 
 ::selection {
-    background: var(--eag-green);
-    color: var(--eag-deep);
+    background: var(--green);
+    color: #101410;
 }
 
 :where(a, button, input, select, textarea, summary):focus-visible {
-    outline: 2px solid var(--eag-green-dark) !important;
+    outline: 3px solid var(--green) !important;
     outline-offset: 3px;
 }
 
+/* Familiar dark navigation, with a cleaner spacing rhythm. */
 #siteHeader {
     position: fixed !important;
     inset: 0 0 auto 0 !important;
     z-index: 1000 !important;
-    background: var(--eag-deep) !important;
-    border-bottom: 1px solid rgba(255,255,255,.13) !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    background: rgba(9, 13, 8, .96) !important;
+    border-bottom: 1px solid rgba(255,255,255,.07) !important;
+    box-shadow: 0 5px 22px rgba(0,0,0,.12) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
     transform: none !important;
-    transition: background .18s ease, border-color .18s ease !important;
 }
 
 #siteHeader.scrolled {
-    background: var(--eag-deep) !important;
-    border-bottom-color: rgba(172,227,54,.24) !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    background: rgba(9, 13, 8, .94) !important;
+    border-bottom-color: rgba(172,227,54,.16) !important;
 }
 
-#siteHeader .container {
-    width: min(1320px, calc(100% - 64px)) !important;
+#siteHeader .container,
+footer .container {
+    width: min(1240px, calc(100% - 48px)) !important;
 }
 
 #siteHeader .nav {
-    min-height: 86px !important;
-    gap: 24px !important;
+    min-height: 88px !important;
+    gap: 20px !important;
 }
 
 #siteHeader .brand-logo {
-    height: 48px !important;
-    max-width: min(205px, 30vw) !important;
+    height: 52px !important;
+    max-width: min(215px, 32vw) !important;
     border-radius: 0 !important;
-    filter: none !important;
+    object-fit: contain;
 }
 
 #siteHeader .brand-text {
-    margin-left: 9px !important;
-    color: var(--eag-white) !important;
-    font-family: var(--eag-sans) !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-    letter-spacing: .13em !important;
+    margin-left: 10px !important;
+    color: #fff !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: .06em !important;
 }
 
 #siteHeader .brand-text small {
-    margin-top: 5px !important;
-    color: var(--eag-green) !important;
-    font-family: var(--eag-mono) !important;
-    font-size: 7px !important;
-    font-weight: 500 !important;
-    letter-spacing: .19em !important;
+    margin-top: 4px !important;
+    color: var(--green) !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
 }
 
 #siteHeader .navlinks {
-    gap: clamp(11px, 1.6vw, 23px) !important;
+    gap: clamp(12px, 1.55vw, 22px) !important;
 }
 
 #siteHeader .navlinks a {
-    color: #c8d0c5 !important;
-    font-family: var(--eag-sans) !important;
-    font-size: 10px !important;
+    color: rgba(255,255,255,.9) !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
-    letter-spacing: .035em !important;
-    line-height: 1.4 !important;
-    text-transform: uppercase;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
 }
 
 #siteHeader .navlinks a:hover,
 #siteHeader .navlinks a.active {
-    color: var(--eag-white) !important;
+    color: var(--green) !important;
 }
 
 #siteHeader .navlinks a::after {
-    bottom: -11px !important;
-    height: 1px !important;
-    background: var(--eag-green) !important;
+    bottom: -8px !important;
+    height: 2px !important;
+    background: var(--green) !important;
 }
 
 #siteHeader .register {
     min-height: 42px !important;
-    padding: 0 17px !important;
-    border: 1px solid var(--eag-green) !important;
-    border-radius: 1px !important;
-    background: var(--eag-green) !important;
-    color: var(--eag-deep) !important;
+    padding: 10px 17px !important;
+    border: 1px solid var(--green) !important;
+    border-radius: 9px !important;
+    background: var(--green) !important;
+    color: #17200f !important;
     box-shadow: none !important;
-    font-family: var(--eag-mono) !important;
-    font-size: 9px !important;
-    font-weight: 600 !important;
-    letter-spacing: .08em !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase;
 }
 
 #siteHeader .register:hover {
-    transform: none !important;
-    background: var(--eag-green-soft) !important;
-    box-shadow: none !important;
+    transform: translateY(-1px) !important;
+    background: #b8ee4d !important;
+    box-shadow: 0 7px 18px rgba(172,227,54,.16) !important;
 }
 
 #siteHeader .menu {
     min-width: 44px !important;
     min-height: 44px !important;
-    border: 1px solid rgba(255,255,255,.28) !important;
-    border-radius: 1px !important;
-    background: transparent !important;
-    color: var(--eag-white) !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    border-radius: 9px !important;
+    background: rgba(255,255,255,.05) !important;
+    color: #fff !important;
 }
 
 #siteHeader #mobileNav {
-    background: var(--eag-deep) !important;
-    border-top: 1px solid rgba(255,255,255,.12) !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
+    background: rgba(9,13,8,.98) !important;
+    border-top: 1px solid rgba(255,255,255,.08) !important;
+    box-shadow: 0 15px 25px rgba(0,0,0,.2) !important;
 }
 
 #siteHeader #mobileNav a {
     min-height: 44px;
-    padding: 12px 4px !important;
-    border-bottom: 1px solid rgba(255,255,255,.12) !important;
+    padding: 12px 8px !important;
+    border-bottom: 1px solid rgba(255,255,255,.08) !important;
     border-radius: 0 !important;
-    color: #e7ebe4 !important;
-    font-family: var(--eag-sans) !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    letter-spacing: .06em !important;
-    text-transform: uppercase;
+    color: #fff !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
 }
 
 #siteHeader #mobileNav a:hover,
 #siteHeader #mobileNav a[aria-current="page"] {
-    background: transparent !important;
-    border-color: rgba(172,227,54,.3) !important;
-    color: var(--eag-green) !important;
+    background: rgba(172,227,54,.06) !important;
+    color: var(--green) !important;
 }
 
 .skip-link {
-    border-radius: 1px !important;
-    background: var(--eag-green) !important;
-    color: var(--eag-deep) !important;
+    border-radius: 9px !important;
+    background: var(--green) !important;
+    color: #101410 !important;
 }
 
+/* Restore EAG's familiar footer treatment. */
 footer {
-    padding: 54px 0 22px !important;
-    background: var(--eag-deep) !important;
-    color: var(--eag-white) !important;
-    border-top: 1px solid rgba(255,255,255,.1);
-}
-
-footer .container {
-    width: min(1320px, calc(100% - 64px)) !important;
+    padding: 55px 0 25px !important;
+    background: #090d08 !important;
+    color: #fff !important;
+    border-top: 0;
 }
 
 footer .foot-top {
-    gap: 52px !important;
-    padding-bottom: 36px !important;
-    border-bottom: 1px solid rgba(255,255,255,.13) !important;
+    gap: 40px !important;
+    padding-bottom: 35px !important;
+    border-bottom: 1px solid rgba(255,255,255,.08) !important;
 }
 
 footer .brand-logo {
-    width: auto !important;
-    height: 46px !important;
-    max-width: 190px !important;
+    height: 52px !important;
+    max-width: 200px !important;
     border-radius: 0 !important;
 }
 
 footer .brand-text {
-    color: var(--eag-white) !important;
-    font-family: var(--eag-sans) !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-    letter-spacing: .12em !important;
+    color: #fff !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: .05em !important;
 }
 
 footer .brand-text small {
-    color: var(--eag-green) !important;
-    font-family: var(--eag-mono) !important;
-    font-size: 7px !important;
-    letter-spacing: .16em !important;
+    color: var(--green) !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 9px !important;
+    letter-spacing: .1em !important;
 }
 
 footer p {
-    color: #a7b0a4 !important;
-    font-size: 11px !important;
-    line-height: 1.9 !important;
-}
-
-footer .foot-links {
-    gap: 13px 28px !important;
+    color: #8f988c !important;
+    font-size: 13px !important;
+    line-height: 1.75 !important;
 }
 
 footer .foot-links a {
-    color: #b7c0b4 !important;
-    font-family: var(--eag-sans) !important;
-    font-size: 10px !important;
-    font-weight: 600 !important;
-    letter-spacing: .025em !important;
+    color: #cbd2c7 !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
 }
 
 footer .foot-links a:hover {
-    color: var(--eag-green) !important;
+    color: var(--green) !important;
 }
 
 footer .footer-social a {
-    border: 1px solid rgba(255,255,255,.15) !important;
-    border-radius: 1px !important;
-    background: transparent !important;
+    border: 1px solid rgba(255,255,255,.1) !important;
+    border-radius: 9px !important;
+    background: rgba(255,255,255,.06) !important;
     box-shadow: none !important;
 }
 
 footer .footer-social a:hover {
-    transform: none !important;
-    border-color: var(--eag-green) !important;
-    background: rgba(172,227,54,.08) !important;
+    transform: translateY(-2px) !important;
+    border-color: rgba(172,227,54,.28) !important;
+    background: rgba(172,227,54,.12) !important;
 }
 
 footer .copy {
     margin-top: 28px !important;
-    padding-top: 17px !important;
-    border-top: 1px solid rgba(255,255,255,.12) !important;
-    color: #829080 !important;
-    font-family: var(--eag-mono) !important;
-    font-size: 8px !important;
-    letter-spacing: .035em !important;
+    padding-top: 18px !important;
+    border-top: 1px solid rgba(255,255,255,.08) !important;
+    color: #687267 !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
 }
 
-main .container,
-main .container-wide {
-    max-width: 1320px;
-}
-
-main :is(.eyebrow, .pill, .section-kicker, .section-eyebrow, .rc-kicker, .rc-eyebrow, .ops-eyebrow, .ops-kicker, .community-eyebrow, .community-kicker, .livery-eyebrow, .fleet-observed-kicker, .eag-section-kicker, .eag-section-intro + .eag-status-foot, .mapnote, .quick-card-label, .route-badge, .status, .livery-guide-status) {
-    font-family: var(--eag-mono) !important;
-    font-size: 8px !important;
-    font-weight: 500 !important;
-    letter-spacing: .13em !important;
+/* Keep aviation labels crisp without changing page layouts. */
+main :is(.eyebrow, .pill, .section-kicker, .section-eyebrow, .rc-kicker, .rc-eyebrow, .ops-eyebrow, .ops-kicker, .community-eyebrow, .community-kicker, .livery-eyebrow, .fleet-observed-kicker, .eag-section-kicker) {
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 850 !important;
+    letter-spacing: .12em !important;
     line-height: 1.5 !important;
     text-transform: uppercase;
 }
 
-main :is(.eyebrow, .section-kicker, .section-eyebrow, .rc-kicker, .rc-eyebrow, .ops-eyebrow, .ops-kicker, .community-eyebrow, .community-kicker, .livery-eyebrow, .fleet-observed-kicker, .eag-section-kicker) {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    color: var(--eag-green-dark) !important;
+main :is(.eyebrow, .section-kicker, .section-eyebrow, .rc-kicker, .rc-eyebrow, .ops-kicker, .community-kicker, .fleet-observed-kicker, .eag-section-kicker) {
+    color: #6e9c1e !important;
 }
 
-main :is(.pill, .hero .pill, .pagehero .pill) {
-    display: inline-flex !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    color: var(--eag-green) !important;
-    font-family: var(--eag-mono) !important;
-    font-size: 8px !important;
-    letter-spacing: .15em !important;
-    box-shadow: none !important;
+main :is(.section-head h2, .section-heading h2, .section-title h2, .rc-section-heading h2, .ops-section-heading h2, .community-section-heading h2) {
+    color: #111612 !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: clamp(34px, 5vw, 58px) !important;
+    font-weight: 850 !important;
+    line-height: 1.06 !important;
+    letter-spacing: -.045em !important;
 }
 
-main :is(.hero, .pagehero, .ops-hero, .community-hero, .rc-hero, .livery-hero, .manual-hero, .academy-hero) {
-    color: var(--eag-white) !important;
-    background-color: var(--eag-deep) !important;
+main :is(.section-head p, .section-heading p, .section-intro, .rc-section-heading p, .ops-section-heading p, .community-section-heading p) {
+    color: #687267 !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
 }
 
 main :is(.hero, .pagehero, .ops-hero, .community-hero, .rc-hero, .livery-hero, .manual-hero, .academy-hero) h1 {
-    color: var(--eag-white) !important;
-    font-family: var(--eag-serif) !important;
-    font-size: clamp(48px, 6.8vw, 86px) !important;
-    font-weight: 400 !important;
-    line-height: .99 !important;
-    letter-spacing: -.035em !important;
+    color: #fff;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: clamp(48px, 7vw, 88px) !important;
+    font-weight: 900 !important;
+    line-height: .98 !important;
+    letter-spacing: -.06em !important;
 }
 
 main :is(.hero, .pagehero, .ops-hero, .community-hero, .rc-hero, .livery-hero, .manual-hero, .academy-hero) h1 span,
 main :is(.hero, .pagehero, .ops-hero, .community-hero, .rc-hero, .livery-hero, .manual-hero, .academy-hero) h1 em {
-    color: var(--eag-green-soft) !important;
+    color: var(--green) !important;
 }
 
 main :is(.hero, .pagehero, .ops-hero, .community-hero, .rc-hero, .livery-hero, .manual-hero, .academy-hero) p {
-    color: #c6d0c3 !important;
-    font-size: 13px !important;
-    line-height: 1.95 !important;
+    color: #c6cdc2;
+    font-size: 15px !important;
+    line-height: 1.85 !important;
 }
 
 main .hero {
-    min-height: 690px !important;
+    min-height: 760px;
 }
 
 main .hero-content {
-    max-width: 820px !important;
-    padding: 92px 0 !important;
     transform: none !important;
 }
 
-main .hero h1 {
-    max-width: 780px !important;
-    font-size: clamp(58px, 7.5vw, 96px) !important;
+/* Re-enable the page-specific backgrounds and aircraft photography.
+   These elements were intentionally hidden/flattened by the prior pass. */
+main :is(.hero-glow, .hero-grid-overlay, .hero-plane, .livery-hero-glow) {
+    display: block !important;
+}
+main .hero-glow { opacity: .045 !important; }
+main .hero-grid-overlay { opacity: .06 !important; }
+main .hero-plane { opacity: .35 !important; }
+
+/* Bring components back to EAG's familiar rounded, clear presentation. */
+main :is(.experience-card, .card, .fcard, .team-card, .contact-card, .form-card, .manager-card, .manual-card, .lang-panel, .person, .site-added-card, .livery-card, .livery-guide-card, .community-card, .community-side-card, .community-event-card, .ops-card, .ops-stat, .eag-status-card, .eag-platform-card, .eag-aircraft-card, .eag-route-card, .route-stat, .route-map-card, .home-operations-map-card, .rc-fleet-stat, .rc-map-panel, .rc-register-panel, .rc-filter-panel, .rc-result-panel, .rc-library-section, .search-card, .flight-card, .route-table, .airport-card, .panel, .seat-map-wrapper, .summary, .boarding-pass) {
+    border: 1px solid var(--line) !important;
+    border-radius: var(--eag-radius) !important;
+    box-shadow: var(--shadow) !important;
 }
 
-main :is(.hero-glow, .hero-grid-overlay, .hero-plane, .livery-hero-glow, .hero-grid, .pagehero::after) {
-    display: none !important;
-}
-
-main :is(.hero-float, .hero-quick, .hero-badge) {
-    filter: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-main .hero-float {
-    border: 1px solid rgba(255,255,255,.32) !important;
-    border-radius: 1px !important;
-    background: rgba(16,23,16,.76) !important;
-    box-shadow: none !important;
-}
-
-main .hero-quick .quick-card {
-    border: 1px solid rgba(255,255,255,.25) !important;
-    border-radius: 1px !important;
-    background: rgba(16,23,16,.65) !important;
-    box-shadow: none !important;
-}
-
-main .hero-badge {
-    border: 1px solid rgba(255,255,255,.28) !important;
-    border-radius: 1px !important;
-    background: rgba(16,23,16,.72) !important;
-    box-shadow: none !important;
-}
-
-main .pagehero {
-    padding: 142px 0 78px !important;
-    background-image: linear-gradient(112deg, #101710 0%, #1b291c 100%) !important;
-}
-
-main :is(.ops-hero, .community-hero, .rc-hero, .livery-hero, .manual-hero, .academy-hero) {
-    background-image: linear-gradient(112deg, #101710 0%, #1b291c 100%) !important;
-}
-
-main :is(.ops-hero-inner, .community-hero-inner, .rc-hero-inner, .livery-hero-inner, .manual-hero-inner, .academy-hero-inner) {
-    position: relative;
-    z-index: 1;
-}
-
-main :is(.section-head, .section-heading, .rc-section-heading, .ops-section-heading, .community-section-heading, .livery-heading-row) {
-    margin-bottom: 36px;
-}
-
-main :is(.section-head h2, .section-heading h2, .section-title h2, .rc-section-heading h2, .ops-section-heading h2, .community-section-heading h2) {
-    color: var(--eag-ink) !important;
-    font-family: var(--eag-serif) !important;
-    font-size: clamp(34px, 4.6vw, 58px) !important;
-    font-weight: 400 !important;
-    line-height: 1.08 !important;
-    letter-spacing: -.025em !important;
-}
-
-main :is(.section-head h2 span, .section-heading h2 span, .rc-section-heading h2 span, .ops-section-heading h2 span, .community-section-heading h2 span) {
-    color: var(--eag-green-dark) !important;
-}
-
-main :is(.section-head p, .section-heading p, .section-intro, .rc-section-heading p, .ops-section-heading p, .community-section-heading p) {
-    color: var(--eag-muted) !important;
-    font-size: 12px !important;
-    line-height: 1.95 !important;
-}
-
-main .section-head:not(.center) {
-    text-align: left !important;
-}
-
-main .section-head.center {
-    text-align: center !important;
-}
-
-main :is(.content-section, .home-section, .fleet-section, .news-section, .operations-section, .team-section, .gallery-section, .faq-section, .rc-page-section, .community-section, .livery-library) {
-    background-color: var(--eag-paper);
-}
-
-main :is(.alt, .application, .fleet, .home-section.alt, .eag-platform-section, .community-my-section) {
-    background-color: var(--eag-fog) !important;
-}
-
-main :is(.experience-card, .card, .fcard, .team-card, .contact-card, .form-card, .manager-card, .manual-card, .lang-panel, .person, .site-added-card, .livery-card, .livery-guide-card, .community-card, .community-side-card, .community-event-card, .ops-card, .ops-stat, .eag-status-card, .eag-platform-card, .eag-aircraft-card, .eag-route-card, .route-stat, .route-map-card, .home-operations-map-card, .rc-fleet-stat, .rc-map-panel, .rc-register-panel, .rc-filter-panel, .rc-result-panel, .rc-library-section, .rc-library-empty, .search-card, .flight-card, .route-table, .airport-card, .portal, .dashboard-card, .panel, .seat-map-wrapper, .summary, .boarding-pass) {
-    border: 1px solid var(--eag-line) !important;
-    border-radius: 2px !important;
-    box-shadow: none !important;
-}
-
-main :is(.experience-card, .card, .fcard, .team-card, .contact-card, .form-card, .manager-card, .manual-card, .lang-panel, .person, .site-added-card, .livery-card, .livery-guide-card, .community-card, .community-side-card, .community-event-card, .ops-card, .ops-stat, .eag-status-card, .eag-platform-card, .eag-aircraft-card, .eag-route-card, .route-stat, .route-map-card, .home-operations-map-card, .rc-fleet-stat, .rc-map-panel, .rc-register-panel, .rc-filter-panel, .rc-result-panel, .rc-library-section, .search-card, .flight-card, .route-table, .airport-card, .portal, .dashboard-card, .panel, .seat-map-wrapper, .summary, .boarding-pass) {
-    background-color: var(--eag-white) !important;
-    color: var(--eag-ink);
-}
-
-main :is(.experience-card, .card, .fcard, .team-card, .contact-card, .form-card, .manager-card, .manual-card, .lang-panel, .person, .site-added-card, .livery-card, .livery-guide-card, .community-card, .community-side-card, .community-event-card, .ops-card, .ops-stat, .eag-status-card, .eag-platform-card, .eag-aircraft-card, .eag-route-card, .route-stat, .route-map-card, .home-operations-map-card, .rc-fleet-stat, .rc-map-panel, .rc-register-panel, .rc-filter-panel, .rc-result-panel, .rc-library-section, .search-card, .flight-card, .route-table, .airport-card, .portal, .dashboard-card, .panel, .seat-map-wrapper, .summary, .boarding-pass):hover {
-    transform: none !important;
-    box-shadow: none !important;
+main :is(.experience-card, .card, .fcard, .team-card, .contact-card, .form-card, .manager-card, .manual-card, .lang-panel, .person, .site-added-card, .livery-card, .livery-guide-card, .community-card, .community-side-card, .community-event-card, .ops-card, .ops-stat, .eag-status-card, .eag-platform-card, .eag-aircraft-card, .eag-route-card, .route-stat, .route-map-card, .home-operations-map-card, .rc-fleet-stat, .rc-map-panel, .rc-register-panel, .rc-filter-panel, .rc-result-panel, .rc-library-section, .search-card, .flight-card, .route-table, .airport-card, .panel, .seat-map-wrapper, .summary, .boarding-pass) {
+    background-color: #fff;
 }
 
 main :is(.experience-card, .card, .fcard, .team-card, .site-added-card, .livery-card, .livery-guide-card, .community-card, .community-side-card, .community-event-card) {
@@ -1142,245 +1024,145 @@ main :is(.experience-card, .card, .fcard, .team-card, .site-added-card, .livery-
 }
 
 main :is(.experience-card, .card, .fcard, .team-card, .site-added-card, .livery-card, .livery-guide-card, .community-card, .community-side-card, .community-event-card) :is(h3, h4) {
-    color: var(--eag-ink) !important;
-    font-family: var(--eag-serif) !important;
-    font-weight: 400 !important;
+    color: #151b13 !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-weight: 800 !important;
 }
 
-main :is(.story-image, .fcard-visual, .aircraft-img, .aircraft-art, .eag-aircraft-photo, .destination-card, .livery-hero-aircraft, .livery-install, .journey-image, .team-photo) {
-    border-radius: 2px !important;
+main :is(.btn, .btn-primary, .btn-outline, .btn-secondary, .register, .rc-button, .community-button, .ops-button, .livery-hero-button, .contact-submit, .search-button, .select-flight, .manager-button, .manual-button, .livery-button, .fp-button) {
+    min-height: 42px;
+    border-radius: 9px !important;
+    box-shadow: none;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0 !important;
+    text-transform: none;
+}
+
+main :is(.btn-primary, .rc-button-green, .community-button.primary, .ops-button.primary, .livery-hero-button, .contact-submit, .search-button, .select-flight) {
+    background: var(--green) !important;
+    color: #17200f !important;
+    border-color: var(--green) !important;
+}
+
+main :is(.btn-primary, .rc-button-green, .community-button.primary, .ops-button.primary, .livery-hero-button, .contact-submit, .search-button, .select-flight):hover {
+    background: #b8ee4d !important;
+}
+
+main :is(.btn-outline, .btn-secondary, .rc-button-outline, .community-button.ghost, .ops-button.ghost) {
+    border-radius: 9px !important;
     box-shadow: none !important;
 }
 
-main :is(.story-image, .fcard-visual, .aircraft-img, .aircraft-art, .eag-aircraft-photo) {
-    overflow: hidden;
-}
-
-main :is(.aircraft-img, .fcard-visual) {
-    background-color: var(--eag-fog) !important;
-}
-
-main :is(.btn, .btn-primary, .btn-outline, .btn-secondary, .register, .rc-button, .community-button, .ops-button, .livery-hero-button, .livery-filter, .filter, .filter-button, .tab, .contact-submit, .search-button, .select-flight, .manager-button, .manual-button, .livery-button, .fp-button, .small-action, .rc-small-action, .rc-button-green) {
-    min-height: 40px;
-    border-radius: 1px !important;
-    box-shadow: none !important;
-    font-family: var(--eag-mono) !important;
-    font-size: 8px !important;
-    font-weight: 600 !important;
-    letter-spacing: .07em !important;
-    text-transform: uppercase;
-    transition: background .16s ease, border-color .16s ease, color .16s ease !important;
-}
-
-main :is(.btn-primary, .register, .rc-button-green, .community-button.primary, .ops-button.primary, .livery-hero-button, .contact-submit, .search-button, .select-flight, .manager-button.primary, .manual-button.primary) {
-    border: 1px solid var(--eag-green) !important;
-    background: var(--eag-green) !important;
-    color: var(--eag-deep) !important;
-}
-
-main :is(.btn-primary, .register, .rc-button-green, .community-button.primary, .ops-button.primary, .livery-hero-button, .contact-submit, .search-button, .select-flight):hover {
-    background: var(--eag-green-soft) !important;
-    color: var(--eag-deep) !important;
-}
-
-main :is(.btn-outline, .btn-secondary, .rc-button-outline, .community-button.ghost, .ops-button.ghost, .rc-button-dark) {
-    border: 1px solid currentColor !important;
-    background: transparent !important;
-    box-shadow: none !important;
-}
-
-main :is(.filter.active, .filter-button.is-active, .tab.active, .livery-filter.active, .livery-filter[aria-pressed="true"]) {
-    border-color: var(--eag-deep) !important;
-    background: var(--eag-deep) !important;
-    color: var(--eag-white) !important;
-}
-
-main button:hover,
-main .btn:hover,
-main a.btn:hover,
-main :is(.rc-button, .community-button, .ops-button, .livery-hero-button):hover {
-    transform: none !important;
-    box-shadow: none !important;
+main :is(.filter, .filter-button, .tab, .livery-filter) {
+    border-radius: 999px !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
 }
 
 main :is(input, select, textarea) {
-    min-height: 42px;
-    border: 1px solid #cbd2c7 !important;
-    border-radius: 1px !important;
-    background: var(--eag-white) !important;
-    color: var(--eag-ink) !important;
+    min-height: 44px;
+    border: 1px solid #d6ded2 !important;
+    border-radius: 10px !important;
+    background: #f8faf7 !important;
+    color: #20251f !important;
     box-shadow: none !important;
-    font-family: var(--eag-sans) !important;
-    font-size: 12px !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 14px !important;
 }
 
 main :is(input, select, textarea):focus {
-    border-color: var(--eag-green-dark) !important;
-    outline: 1px solid rgba(109,141,53,.16) !important;
-    box-shadow: none !important;
+    border-color: #9fcb42 !important;
+    box-shadow: 0 0 0 3px rgba(172,227,54,.12) !important;
 }
 
 main label {
-    color: #56634f !important;
-    font-family: var(--eag-mono) !important;
-    font-size: 8px !important;
-    font-weight: 500 !important;
-    letter-spacing: .1em !important;
-    text-transform: uppercase;
-}
-
-main :is(.field, .search-field, .search-card, .search-field input) {
-    border-radius: 1px !important;
+    color: #36551b !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: .07em !important;
 }
 
 main :is(.stats, .stats-grid, .stats .container, .community-overview) {
-    border-radius: 0 !important;
+    border-radius: 16px !important;
     box-shadow: none !important;
 }
 
 main .stats {
-    background: var(--eag-fog) !important;
-    border-top: 1px solid var(--eag-line) !important;
-    border-bottom: 1px solid var(--eag-line) !important;
+    background: #202b1b !important;
+    border-top: 1px solid rgba(172,227,54,.15) !important;
+    border-bottom: 1px solid rgba(172,227,54,.15) !important;
 }
 
 main .stats-grid {
-    gap: 0 !important;
+    border-radius: 0 !important;
     background: transparent !important;
-    border: 0 !important;
-}
-
-main .stat {
-    background: transparent !important;
-    border-right: 1px solid var(--eag-line) !important;
 }
 
 main .stat b,
 main .stat span {
-    color: var(--eag-ink) !important;
+    color: var(--green) !important;
 }
 
 main .stat b {
-    font-family: var(--eag-serif) !important;
+    font-family: Inter, Arial, sans-serif !important;
     font-size: 30px !important;
-    font-weight: 400 !important;
+    font-weight: 900 !important;
 }
 
-main .stat span {
-    font-family: var(--eag-mono) !important;
-    font-size: 7px !important;
-    letter-spacing: .1em !important;
-}
-
-main :is(.route-row, .flight, .journey-list article, .ops-flight-row, .community-event-row) {
-    border-bottom-color: var(--eag-line) !important;
+main :is(.route-row, .flight, .journey-list article) {
+    border-bottom-color: var(--line) !important;
 }
 
 main :is(.route-row:hover, .flight:hover, .journey-list article:hover) {
-    background: rgba(255,255,255,.48) !important;
-}
-
-main table {
-    border-collapse: collapse;
+    background: rgba(244,247,242,.85) !important;
 }
 
 main :is(th, .route-head) {
-    font-family: var(--eag-mono) !important;
-    font-size: 8px !important;
-    font-weight: 500 !important;
-    letter-spacing: .1em !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 850 !important;
+    letter-spacing: .08em !important;
     text-transform: uppercase;
 }
 
-main :is(th, td) {
-    border-color: var(--eag-line) !important;
-}
-
-main :is(.route-badge, .eag-status-pill, .eag-count-chip, .fcard-badge, .livery-guide-status, .notice, .livery-notice, .route-result-badge) {
-    border-radius: 1px !important;
+main :is(.route-badge, .eag-status-pill, .eag-count-chip, .fcard-badge, .route-result-badge) {
+    border-radius: 8px !important;
     box-shadow: none !important;
 }
 
-main :is(.route-badge, .eag-count-chip, .fcard-badge) {
-    border: 1px solid var(--eag-line) !important;
-    background: var(--eag-fog) !important;
-    color: #56634f !important;
-}
-
-main :is(.eag-status-pill.healthy, .status, .route-result-badge) {
-    border-radius: 1px !important;
-    box-shadow: none !important;
-}
-
-main .live-map,
-main .eag-routes-map,
-main .rc-fleet-map,
-main .rc-map-panel,
-main .routes-map,
-main #map {
-    border-radius: 2px !important;
-    box-shadow: none !important;
-}
-
-main :is(.experience-icon, .avatar, .install-icon, .rc-stat-icon, .success-icon) {
-    border-radius: 2px !important;
-    box-shadow: none !important;
-}
-
-main .experience-card::before,
-main .card::before {
-    display: none !important;
+main :is(.live-map, .eag-routes-map, .rc-fleet-map, .rc-map-panel, .routes-map, #map) {
+    border-radius: 16px !important;
+    box-shadow: var(--shadow) !important;
 }
 
 @media (max-width: 1050px) {
     #siteHeader .navlinks,
-    #siteHeader .register {
-        display: none !important;
-    }
-    #siteHeader .menu {
-        display: block !important;
-        margin-left: auto;
-    }
+    #siteHeader .register { display: none !important; }
+    #siteHeader .menu { display: block !important; margin-left: auto; }
 }
-
 @media (max-width: 850px) {
-    #siteHeader .container,
-    footer .container {
+    #siteHeader .container, footer .container {
         width: min(calc(100% - 32px), 760px) !important;
     }
-    #siteHeader .nav {
-        min-height: 78px !important;
-    }
-    footer .foot-top,
-    footer .copy {
-        flex-direction: column;
-    }
+    #siteHeader .nav { min-height: 78px !important; }
+    footer .foot-top, footer .copy { flex-direction: column; }
 }
-
 @media (max-width: 560px) {
-    #siteHeader .container,
-    footer .container {
-        width: calc(100% - 28px) !important;
-    }
-    #siteHeader .nav {
-        min-height: 72px !important;
-    }
-    #siteHeader .brand-logo {
-        height: 42px !important;
-        max-width: min(175px, 36vw) !important;
-    }
-    main .hero {
-        min-height: 650px !important;
-    }
-    main .hero-content {
-        padding: 70px 0 !important;
-    }
+    #siteHeader .container, footer .container { width: calc(100% - 28px) !important; }
+    #siteHeader .nav { min-height: 72px !important; }
+    #siteHeader .brand-logo { height: 44px !important; max-width: min(175px, 36vw) !important; }
+    main .hero { min-height: 650px !important; }
+    main .hero-content { padding: 70px 0 !important; }
     main :is(.hero, .pagehero, .ops-hero, .community-hero, .rc-hero, .livery-hero, .manual-hero, .academy-hero) h1 {
-        font-size: clamp(44px, 13vw, 64px) !important;
+        font-size: clamp(44px, 12vw, 64px) !important;
     }
-    footer .foot-links {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
+    footer .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
