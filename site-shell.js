@@ -24,10 +24,10 @@
         robots.content = "noindex,nofollow";
 
         const previewBadge = document.createElement("div");
+        previewBadge.className = "eag-preview-badge";
         previewBadge.textContent = "PREVIEW BUILD · Changes here do not affect the live website";
         previewBadge.setAttribute("role", "status");
-        previewBadge.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:12000;max-width:calc(100vw - 28px);padding:10px 14px;border:1px solid rgba(172,227,54,.5);border-radius:8px;background:#101410;color:#eaf4dc;font:700 11px/1.4 Inter,Arial,sans-serif;letter-spacing:.04em;box-shadow:0 6px 24px rgba(0,0,0,.24)";
-        document.body.appendChild(previewBadge);
+        if (!document.getElementById("eag-preview-banner")) document.body.appendChild(previewBadge);
     }
 
     // Apply the shared redesign to every public page except the original Booking experience.
@@ -38,9 +38,20 @@
         document.head.appendChild(redesignStyles);
     }
 
+    // Premium site-wide visual system, loaded after each page stylesheet.
+    const brandFonts = document.createElement("link");
+    brandFonts.rel = "stylesheet";
+    brandFonts.href = "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap";
+    document.head.appendChild(brandFonts);
+
+    const premiumStyles = document.createElement("link");
+    premiumStyles.rel = "stylesheet";
+    premiumStyles.href = "eag-2026-redesign.css?v=20261229-premium";
+    document.head.appendChild(premiumStyles);
+
     // Use the original photo logo supplied by the site owner.
     // The local wordmark remains only as a fallback if Google rejects the image request.
-    const primaryBrandLogo = "https://lh3.googleusercontent.com/d/1pPTawjq1pNmovHej7om3OaZUZgRXScBQ=w1920-h913";
+    const primaryBrandLogo = "echo-air-group-logo.svg?v=20261229";
     const fallbackBrandLogo = "echo-air-group-logo.svg?v=20261101-7";
 
     document.querySelectorAll("#siteHeader .brand-logo, footer .brand-logo").forEach((image) => {
@@ -58,6 +69,133 @@
         "pilot.html": "ranking.html",
         "server.html": "ranking.html"
     }[pageName] || pageName;
+
+    // Replace the crowded legacy link row with a compact, structured navigation.
+    const primaryNav = document.querySelector("#siteHeader .navlinks");
+    if (primaryNav) {
+        primaryNav.innerHTML = `
+            <a href="index.html">Home</a>
+            <details class="eag-nav-group">
+                <summary>Airline</summary>
+                <div class="eag-nav-menu">
+                    <a href="about.html">Our story</a>
+                    <a href="fleet.html">Fleet centre</a>
+                    <a href="routes.html">Route network</a>
+                    <a href="airport-explorer.html">Airport explorer</a>
+                    <a href="team.html">Our team</a>
+                    <a href="community.html">Community</a>
+                </div>
+            </details>
+            <details class="eag-nav-group">
+                <summary>Fly with Echo</summary>
+                <div class="eag-nav-menu">
+                    <a href="booking.html">Book a flight</a>
+                    <a href="join.html">Join Echo</a>
+                    <a href="liveries.html">Livery library</a>
+                    <a href="first-flight.html">Your first flight</a>
+                    <a href="simulator-compatibility.html">Simulator guide</a>
+                </div>
+            </details>
+            <details class="eag-nav-group">
+                <summary>Pilot centre</summary>
+                <div class="eag-nav-menu">
+                    <a href="my-echo.html">My Echo</a>
+                    <a href="ranking.html">Pilot dashboard</a>
+                    <a href="pilot.html">Pilot profile</a>
+                    <a href="route-centre.html">Route Centre</a>
+                    <a href="operations-center.html">Operations Centre</a>
+                    <a href="academy.html">Aviation Academy</a>
+                    <a href="learning-centre.html">Learning Centre</a>
+                    <a href="manual.html">Pilot manual</a>
+                    <a href="flight-passport.html">Flight passport</a>
+                    <a href="saved-route.html">Saved routes</a>
+                </div>
+            </details>
+            <a href="contact.html">Contact</a>
+        `;
+    }
+
+    const registerLink = document.querySelector("#siteHeader .register");
+    if (registerLink) {
+        registerLink.href = "join.html";
+        registerLink.textContent = "Join the crew";
+        registerLink.setAttribute("aria-label", "Join Echo Air Group");
+    }
+
+    const mobileLinks = document.querySelector("#siteHeader #mobileNav .container");
+    if (mobileLinks) {
+        mobileLinks.innerHTML = `
+            <span class="eag-mobile-heading">Discover Echo</span>
+            <a href="index.html">Home</a>
+            <a href="about.html">Our story</a>
+            <a href="fleet.html">Fleet centre</a>
+            <a href="routes.html">Route network</a>
+            <a href="airport-explorer.html">Airport explorer</a>
+            <a href="team.html">Our team</a>
+            <a href="community.html">Community</a>
+            <span class="eag-mobile-heading">Fly with Echo</span>
+            <a href="booking.html">Book a flight</a>
+            <a href="join.html">Join Echo</a>
+            <a href="liveries.html">Livery library</a>
+            <a href="first-flight.html">Your first flight</a>
+            <a href="simulator-compatibility.html">Simulator guide</a>
+            <span class="eag-mobile-heading">Pilot centre</span>
+            <a href="my-echo.html">My Echo</a>
+            <a href="ranking.html">Pilot dashboard</a>
+            <a href="pilot.html">Pilot profile</a>
+            <a href="route-centre.html">Route Centre</a>
+            <a href="operations-center.html">Operations Centre</a>
+            <a href="academy.html">Aviation Academy</a>
+            <a href="learning-centre.html">Learning Centre</a>
+            <a href="manual.html">Pilot manual</a>
+            <a href="flight-passport.html">Flight passport</a>
+            <a href="saved-route.html">Saved routes</a>
+            <a href="contact.html">Contact</a>
+        `;
+    }
+
+    const footerLinks = document.querySelector("footer .foot-links");
+    if (footerLinks) {
+        footerLinks.innerHTML = `
+            <div class="eag-footer-column">
+                <strong>Discover</strong>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Echo</a>
+                <a href="fleet.html">Fleet</a>
+                <a href="routes.html">Network</a>
+                <a href="airport-explorer.html">Airport explorer</a>
+                <a href="team.html">Our team</a>
+                <a href="community.html">Community</a>
+            </div>
+            <div class="eag-footer-column">
+                <strong>Fly with us</strong>
+                <a href="booking.html">Book a flight</a>
+                <a href="join.html">Join the airline</a>
+                <a href="liveries.html">Livery library</a>
+                <a href="first-flight.html">First flight guide</a>
+                <a href="simulator-compatibility.html">Simulators</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="eag-footer-column">
+                <strong>Pilot centre</strong>
+                <a href="my-echo.html">My Echo</a>
+                <a href="ranking.html">Pilot dashboard</a>
+                <a href="route-centre.html">Route Centre</a>
+                <a href="operations-center.html">Operations Centre</a>
+                <a href="academy.html">Aviation Academy</a>
+                <a href="learning-centre.html">Learning Centre</a>
+                <a href="manual.html">Pilot manual</a>
+            </div>
+            <div class="eag-footer-column">
+                <strong>Information</strong>
+                <a href="legal.html">Legal information</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="cookies.html">Cookies</a>
+                <a href="contact.html">Get in touch</a>
+                <a href="index.html#news">Latest news</a>
+            </div>
+        `;
+    }
 
     // Add the Livery Library to shared navigation and footers across the website.
     function ensureLiveriesLink(container) {
@@ -135,6 +273,10 @@
         } else {
             link.removeAttribute("aria-current");
         }
+    });
+
+    document.querySelectorAll("#siteHeader .navlinks .eag-nav-group").forEach((group) => {
+        group.classList.toggle("has-active", Boolean(group.querySelector("a.active")));
     });
 
     function closeMenu(restoreFocus = false) {
